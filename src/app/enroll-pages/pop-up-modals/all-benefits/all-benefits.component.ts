@@ -1,0 +1,35 @@
+import { Component, OnInit, Input } from '@angular/core';
+import { environment } from '../../../../environments/environment';
+
+@Component({
+  selector: 'app-all-benefits',
+  templateUrl: './all-benefits.component.html',
+  styleUrls: ['./all-benefits.component.scss']
+})
+export class AllBenefitsComponent implements OnInit {
+  @Input() showTitle = true;
+  client_name: any;
+  client_benefit: any;
+  envVars = environment;
+
+  constructor() { }
+
+  ngOnInit(): void {
+    let basePath = location.pathname.split('/');
+    this.client_name = basePath[1].toLowerCase();
+    if(this.envVars.benefits_codes[this.client_name])
+    this.client_benefit = this.envVars.benefits_codes[this.client_name];
+    else
+    this.client_benefit = this.envVars.benefits_codes['default'];
+  }
+
+  isValidBenefit(code) {
+    if(this.client_benefit.indexOf(code)>=0) {
+      return true;
+    }
+    else {
+      return false;
+    }
+
+  }
+}

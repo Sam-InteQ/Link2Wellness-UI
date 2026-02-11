@@ -1,0 +1,327 @@
+<div class="home-page">
+  <div class="home-container container">
+    <div *ngIf="bannerList && bannerList.length>0"  class="banner-container pb-30">
+      <!-- <owl-carousel #owlElement 
+      [options]="home_slider"
+      [items]="images"
+      [carouselClasses]="['owl-theme', 'sliding']"
+    > -->
+    <owl-carousel-o [options]="customOptions">
+      <ng-template carouselSlide *ngFor="let banner of bannerList; let i=index;" class="item">
+        <div class="item-sec">
+          <div class="slider-content slider " [ngClass]="getSliderImage(i + 1)">
+            <div class="rounded-rect-wrap">
+              <div class="rounded-rect-content bannertxt_bg">
+                <img *ngIf="!banner.iconClass" class="slider-icon " [ngClass]="getSliderIcon(i + 1)">
+                <!-- <span class="color_white banner-icon-font-size " *ngIf="banner.iconClass" [ngClass]="banner.iconClass"></span> -->
+                <p i18n="@@crdtitle">{{banner.title}}</p>
+                <p class="content">{{banner.content}}</p>
+              </div>
+            </div>
+          </div>
+          <div class="slider-resp-content slider" [ngClass]="getSliderImage(i + 1)">
+            <div class="rounded-rect-wrap rounded-rect-resp-wrap">
+              <div class="rounded-rect-content rounded-rect-resp-content bannertxt_bg">
+                <img *ngIf="!banner.iconClass" class="slider-icon " [ngClass]="getSliderIcon(i + 1)">
+                <!-- <span class="color_white banner-icon-font-size " *ngIf="banner.iconClass" [ngClass]="banner.iconClass"></span> -->
+                <p i18n="@@crdmobiletitle">{{banner.title}}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </owl-carousel-o>
+    </div>
+    <div class="benefit-container">
+      <div class=" text-align-center pt-20">
+
+        <div class="flip-img-container container">
+          <!-- <div *ngIf="showcoreBenefit(environmentVars.benefits.telemedicine)" class="flip-box flip-box-first" [ngClass]="{'width-50': getBenefitLength()}">
+            <div class="slid-container">
+              <img
+                src="../../assets/common/images/Telemedicine.png"
+                alt="Telemedicine"
+                class="benefit-image"
+              />
+              <div class="flip-img-title">
+                <p class="benefit-title">{{ 'home.telemedicine.title' | translate }}</p>
+                <a [ngClass]="{'isDisabled': !isLoggedIn}" routerLink="/telemedicine"
+                  ><img src="../../assets/common/images/next.png" alt="Savings Arrow"
+                /></a>
+              </div>
+              <div class="overlay">
+                <div class="text">
+                  <h4><strong>{{ 'home.telemedicine.title' | translate }}</strong></h4>
+                  <p>
+                    {{ 'home.telemedicine.desc' | translate }}
+                  </p>
+                  <div style="text-align: center;padding-top: 20px;">
+                    <a [ngClass]="{'isDisabled': !isLoggedIn}" routerLink="/telemedicine"
+                      ><img src="../../assets/common/images/next.png" alt="Prestige Arrow"
+                    /></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div> -->
+          <div *ngIf="showBenefit(environmentVars.benefits.telelmedicine_new)" class="flip-box flip-box-first" [ngClass]="{'width-50': getBenefitLength()}">
+            <div class="slid-container">
+              <img
+                src="../../assets/common/images/Telemedicine.png"
+                alt="Telemedicine"
+                class="benefit-image"
+              />
+              <div class="flip-img-title">
+                <p class="benefit-title">{{ 'home.telemedicine.title' | translate }}</p>
+                <a [ngClass]="{'isDisabled': !isLoggedIn}" routerLink="/telemed"
+                  ><img src="../../assets/common/images/next.png" alt="Savings Arrow"
+                /></a>
+              </div>
+              <div class="overlay">
+                <div class="text">
+                  <h4><strong>{{ 'home.telemedicine.title' | translate }}</strong></h4>
+                  <p>
+                    {{ 'home.telemedicine.desc' | translate }}
+                  </p>
+                  <div style="text-align: center;padding-top: 20px;">
+                    <a [ngClass]="{'isDisabled': !isLoggedIn}" routerLink="/telemed"
+                      ><img src="../../assets/common/images/next.png" alt="Prestige Arrow"
+                    /></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="showBenefit(environmentVars.benefits.telemdicine_sesame)" class="flip-box flip-box-first" [ngClass]="{'width-50': getBenefitLength()}">
+            <div class="slid-container">
+              <img
+                src="../../assets/common/images/Telemedicine.png"
+                alt="Telemedicine"
+                class="benefit-image"
+              />
+              <div class="flip-img-title">
+                <p class="benefit-title">{{ 'home.telemedicine.title' | translate }}</p>
+                <a [ngClass]="{'isDisabled': !isLoggedIn}" routerLink="/newtelemed"
+                  ><img src="../../assets/common/images/next.png" alt="Savings Arrow"
+                /></a>
+              </div>
+              <div class="overlay">
+                <div class="text">
+                  <h4><strong>{{ 'home.telemedicine.title' | translate }}</strong></h4>
+                  <p>
+                    {{ 'home.telemedicine.desc' | translate }}
+                  </p>
+                  <div style="text-align: center;padding-top: 20px;">
+                    <a [ngClass]="{'isDisabled': !isLoggedIn}" routerLink="/newtelemed"
+                      ><img src="../../assets/common/images/next.png" alt="Prestige Arrow"
+                    /></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="showcoreBenefit(environmentVars.benefits.telemedicine_value_ad)" class="flip-box flip-box-first" [ngClass]="{'width-50': getBenefitLength()}">
+            <div class="slid-container">
+              <img
+                src="../../assets/common/images/Telemedicine.png"
+                alt="Telemedicine"
+                class="benefit-image"
+              />
+              <div class="flip-img-title">
+                <p class="benefit-title">{{ 'home.telemedicine.title' | translate }}</p>
+                <a [ngClass]="{'isDisabled': !isLoggedIn}" routerLink="/telemed_value_ad"
+                  ><img src="../../assets/common/images/next.png" alt="Savings Arrow"
+                /></a>
+              </div>
+              <div class="overlay">
+                <div class="text">
+                  <h4><strong>{{ 'home.telemedicine.title' | translate }}</strong></h4>
+                  <p>
+                    {{ 'home.telemedicine.desc' | translate }}
+                  </p>
+                  <div style="text-align: center;padding-top: 20px;">
+                    <a [ngClass]="{'isDisabled': !isLoggedIn}" routerLink="/telemed_value_ad"
+                      ><img src="../../assets/common/images/next.png" alt="Prestige Arrow"
+                    /></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="showcoreBenefit(environmentVars.benefits.prescription_discounts)" class="flip-box flip-box-middle" [ngClass]="{'width-50': getBenefitLength()}">
+            <div class="slid-container">
+              <img *ngIf="!isSpanish"
+                src="../../assets/common/images/Over-the-CounterMedicines.png"
+                alt="Prescription Drugs"
+                class="benefit-image"
+              />
+              <img *ngIf="isSpanish"
+                src="../../assets/common/images/spanish_Prescription_Discounts.png"
+                alt="Prescription Drugs"
+                class="benefit-image"
+              />
+              <div class="flip-img-title">
+                <p class="benefit-title">{{ 'home.prescDiscounts.title' | translate }}</p>
+                <a [ngClass]="{'isDisabled': !isLoggedIn}" routerLink="/prescription_discounts"
+                  ><img src="../../assets/common/images/next.png" alt="savings Arrow"
+                /></a>
+              </div>
+              <div class="overlay">
+                <div class="text">
+                  <h4><strong>{{ 'home.prescDiscounts.title' | translate }}</strong></h4>
+                  <p>
+                    {{ 'home.prescDiscounts.desc' | translate }}
+                  </p>
+                  <div style="text-align: center;padding-top: 20px;">
+                    <a [ngClass]="{'isDisabled': !isLoggedIn}" routerLink="/prescription_discounts"
+                      ><img src="../../assets/common/images/next.png" alt="savings Arrow"
+                    /></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div *ngIf="showcoreBenefit(environmentVars.benefits.gym_healthclub_initiation_fee)" class="flip-box flip-box-last" [ngClass]="{'width-50': getBenefitLength()}">
+            <div class="slid-container">
+              <img *ngIf="!isSpanish"
+                src="../../assets/common/images/GymorHealthClubFees.png"
+                alt="Gym & Health Club"
+                class="benefit-image"
+              />
+              <img *ngIf="isSpanish"
+                src="../../assets/common/images/spanihs_Gym.png"
+                alt="Gym & Health Club"
+                class="benefit-image"
+              />
+              <div class="flip-img-title">
+                <p class="benefit-title">{{ 'home.gymInitiation.title' | translate }}
+                </p>
+                <a [ngClass]="{'isDisabled': !isLoggedIn}" routerLink="/gym_healthclub_initiation_fee"
+                  ><img src="../../assets/common/images/next.png" alt="Prestige Arrow"
+                /></a>
+              </div>
+              <div class="overlay">
+                <div class="text">
+                  <h4><strong>{{ 'home.gymInitiation.title' | translate }}</strong></h4>
+                  <p>
+                    {{ 'home.gymInitiation.desc' | translate }}
+                  </p>
+                  <div style="text-align: center;padding-top: 20px;">
+                    <a [ngClass]="{'isDisabled': !isLoggedIn}" routerLink="/gym_healthclub_initiation_fee"
+                      ><img src="../../assets/common/images/next.png" alt="Prestige Arrow"
+                    /></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+
+          <div *ngIf="showcoreBenefit(environmentVars.benefits.otc_medicines)" class="flip-box flip-box-first" [ngClass]="{'width-50': getBenefitLength()}">
+            <div class="slid-container">
+              <img *ngIf="!isSpanish"
+                src="../../assets/common/images/PrescriptionDiscounts.png"
+                alt="Over-the-Counter Medicines"
+                class="benefit-image"
+              />
+              <img *ngIf="isSpanish"
+                src="../../assets/common/images/spanish_Over-the-Counter_Medicines.png"
+                alt="Over-the-Counter Medicines"
+                class="benefit-image"
+              />
+              <div class="flip-img-title">
+                <p class="benefit-title">{{ 'home.medicine.title' | translate }}
+                </p>
+                <a [ngClass]="{'isDisabled': !isLoggedIn}" routerLink="/otc_medicines"
+                  ><img src="../../assets/common/images/next.png" alt="Savings Arrow"
+                /></a>
+              </div>
+              <div class="overlay">
+                <div class="text">
+                  <h4><strong>{{ 'home.medicine.title' | translate }}
+                  </strong></h4>
+                  <p>
+                    {{ 'home.medicine.desc' | translate }}
+                  </p>
+                  <div style="text-align: center;padding-top: 20px;">
+                    <a [ngClass]="{'isDisabled': !isLoggedIn}" routerLink="/otc_medicines"
+                      ><img src="../../assets/common/images/next.png" alt="Prestige Arrow"
+                    /></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="showcoreBenefit(environmentVars.benefits.vitamins_rebates)" class="flip-box flip-box-middle" [ngClass]="{'width-50': getBenefitLength()}">
+            <div class="slid-container">
+              <img
+                src="../../assets/common/images/Vitamins&Supplements.png"
+                alt="Vitamins & Supplements"
+                class="benefit-image"
+              />
+              <div class="flip-img-title">
+                <p class="benefit-title">{{ 'home.vitamins.title' | translate }}</p>
+                <a [ngClass]="{'isDisabled': !isLoggedIn}" routerLink="/vitamins_rebates"
+                  ><img src="../../assets/common/images/next.png" alt="savings Arrow"
+                /></a>
+              </div>
+              <div class="overlay">
+                <div class="text">
+                  <h4><strong>{{ 'home.vitamins.title' | translate }}</strong></h4>
+                  <p>
+                    {{ 'home.vitamins.desc' | translate }}
+                  </p>
+                  <div style="text-align: center;padding-top: 20px;">
+                    <a [ngClass]="{'isDisabled': !isLoggedIn}" routerLink="/vitamins_rebates"
+                      ><img src="../../assets/common/images/next.png" alt="savings Arrow"
+                    /></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="showcoreBenefit(environmentVars.benefits.gym_healthclub_monthly_fees)" class="flip-box flip-box-last" [ngClass]="{'width-50': getBenefitLength()}">
+            <div class="slid-container">
+              <img *ngIf="!isSpanish"
+                src="../../assets/common/images/GymHealthClub.png"
+                alt="Monthly Gym & Health"
+                class="benefit-image"
+              />
+              <img *ngIf="isSpanish"
+                src="../../assets/common/images/spanish_Monthly_Gym.png"
+                alt="Monthly Gym & Health"
+                class="benefit-image"
+              />
+              <div class="flip-img-title">
+                <p class="benefit-title">{{ 'home.gymMonthly.title' | translate }}
+                </p>
+                <a [ngClass]="{'isDisabled': !isLoggedIn}" routerLink="/gym_healthclub_monthly_fees"
+                  ><img src="../../assets/common/images/next.png" alt="Prestige Arrow"
+                /></a>
+              </div>
+              <div class="overlay">
+                <div class="text">
+                  <h4><strong>{{ 'home.gymMonthly.title' | translate }}
+                  </strong></h4>
+                  <p>
+                    {{ 'home.gymMonthly.desc' | translate }}
+                  </p>
+                  <div style="text-align: center;padding-top: 20px;">
+                    <a [ngClass]="{'isDisabled': !isLoggedIn}" routerLink="/gym_healthclub_monthly_fees"
+                      ><img src="../../assets/common/images/next.png" alt="Prestige Arrow"
+                    /></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+       
+      </div>
+      <br>
+      <br>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,393 @@
+@font-face {
+  font-family: 'GothamMedium';
+  src:
+      url('../../common/fonts/GothamMedium.woff') format('woff'),
+      url('../../common/fonts/GothamMedium.ttf') format('truetype'); /* Safari, Android, iOS */
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'GothamBook';
+  src:
+      url('../../common/fonts/GothamBook.woff') format('woff'),
+      url('../../common/fonts/GothamBook.woff2') format('woff2'),
+      url('../../common/fonts/GothamBook.ttf') format('truetype'); /* Safari, Android, iOS */
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'GothamBold';
+  src:
+      url('../../common/fonts/Gotham-Bold.otf') format('otf'),
+      url('../../common/fonts/GothamBold.ttf') format('truetype'); /* Safari, Android, iOS */
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'GothamItalic';
+  src:
+      url('../../common/fonts/GothamMediumItalic.ttf') format('truetype'); /* Safari, Android, iOS */
+  font-weight: normal;
+  font-style: normal;
+}
+
+$color_primary: #82c341;
+$color_secondary: #009ada;
+$benefit_icon_color: #9DC54A;
+$header_button_color: #7fccec;
+$bannertxt_bg_color: rgba(142, 201, 84, 0.8);
+$color_white: #ffffff;
+$color_black: #000000;
+$color_light_black: #0a0a0a;
+$color_pri_blue: #000000;
+$color_light_blue: #ebf8ff;
+$color_mid_blue: #b9e5fd;
+$color_ash: #c7c7c7;
+$color_grey: #cccccc;
+$color_dark_grey: #999999;
+$color_light_ash: #f1f1f1;
+$color_success: #13da13;
+$carousel_bg_color: #006eab;
+$flip_img_box_shadow_color: #00000024;
+$button_color: #9bcf66;
+$enroll-banner-bg: #0b1e3b;
+$enroll-banner-bg-light: rgba(6, 15, 30, 0.86);
+$enroll-font-family: GothamBook;
+$enroll-medium-font: GothamMedium;
+$enroll-banner-grey: #19191a;
+$enroll-banner-g-light: rgba(54, 58, 62, 0.88);
+
+$menu: '../../common/images/menu.png';
+$menu_close: '../../common/images/menu_close.png';
+$icon-home: '../../common/images/icon-home.png';
+$icon-dollar: '../../common/images/icon-dollar.png';
+$icon-membership: '../../common/images/icon-membership.png';
+$icon-faq: '../../common/images/icon-faq.png';
+$icon-contact: '../../common/images/icon-contact.png';
+$prev:'../../common/images/prev.png';
+$next: '../../common/images/s_next.png';
+$slider1: '../../common/images/slider1.png';
+$spanish_slider1: '../../common/images/spanish_slider1.jpg';
+$spanish_slider3: '../../common/images/spanish_slider3.jpg';
+$slider2: '../../common/images/slider2.png';
+$slider3: '../../common/images/slider3.png';
+$slider4: '../../common/images/slider4.png';
+$slider5: '../../common/images/slider5.jpg';
+$slider6: '../../common/images/slider6.jpg';
+$home_page_bg: '../../common/images/home_page_bg.png';
+$slider_bg_mobile: '../../common/images/slider_bg_mobile.png';
+$plus: '../../common/images/plus.png';
+$minus: '../../common/images/minus.png';
+$backIcon: '../../common/images/back_icon.png';
+
+$loader_gif: '../images/loader_gif.gif';
+
+.loading-icon {
+  background: url($loader_gif) no-repeat center center;
+  background-size: 100px;
+  background-color: rgb(241, 236, 236);
+  width: 100%;
+  opacity: 0.9;
+  height: 100%;
+  position: fixed;
+  margin: auto;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 9;
+}
+
+.backIcon{
+  background: url($backIcon);
+}
+.menu_icon{
+  content: url($menu);
+}
+
+.menu_close{
+  content: url($menu_close);
+}
+
+.icon-home{
+  content: url($icon-home);
+}
+
+.icon-dollar{
+  content: url($icon-dollar);
+}
+
+.icon-membership{
+  content: url($icon-membership);
+}
+
+.icon-faq{
+  content: url($icon-faq);
+}
+
+.icon-contact{
+  content: url($icon-contact);
+}
+
+
+.img_prev{
+  content: url($prev);
+}
+.img_next{
+  content: url($next);
+}
+.img_slider1{
+  background-image: url($slider1);
+}
+.spanish_img_slider1{
+  background-image: url($spanish_slider1);
+}
+.img_slider2{
+  background-image: url($slider2);
+}
+.spanish_img_slider2{
+  background-image: url($slider2);
+}
+.img_slider3{
+  background-image: url($slider3);
+}
+.spanish_img_slider3{
+  background-image: url($spanish_slider3);
+}
+.img_slider4{
+  background-image: url($slider4);
+}
+.img_slider5{
+  background-image: url($slider5);
+}
+.img_slider6{
+  background-image: url($slider6);
+}
+
+
+.img_home_page_bg{
+      height: 446px;
+      background-image: url($home_page_bg);
+      background-repeat: no-repeat;
+}
+.img_slider_bg_mobile{
+  content: url($slider_bg_mobile);
+}
+.border-color {
+  border-top: solid 2px $color_primary;
+}
+.border-color-button{
+  border: solid 2px $color_primary !important;
+}
+.border-color-button:hover{
+  color: $color_white !important;
+  background-color: $color_primary !important;
+}
+
+
+.button_color{
+  background-color: $button_color !important;
+}
+.header_button_bg_color{
+  background-color: $header_button_color !important;
+}
+
+.benefit_icon_color{
+  color: $benefit_icon_color !important;
+}
+.color_primary{
+  color: $color_primary !important;
+}
+.bg_color_primary{
+  background-color: $color_primary !important;
+}
+
+.bg_primary{
+  background: $color_primary !important;
+}
+
+.color_secondary{
+  color: $color_secondary !important;
+}
+.bg_color_secondary{
+  background-color: $color_secondary !important;
+}
+
+.bg_secondary{
+  background: $color_secondary !important;
+}
+
+.bannertxt_bg {
+  background: $bannertxt_bg_color !important;
+}
+
+.color_white{
+  color: $color_white !important;
+}
+.bg_color_white{
+  background-color: $color_white !important;
+}
+
+.color_black{
+  color: $color_black !important;
+}
+.bg_color_black{
+  background-color: $color_black !important;
+}
+
+.color_light_black{
+  color: $color_light_black !important;
+}
+.bg_color_light_black{
+  background-color: $color_light_black !important;
+}
+
+.color_light_blue{
+  color: $color_light_blue !important;
+}
+.bg_color_light_blue{
+  background-color: $color_light_blue !important;
+}
+
+.color_mid_blue{
+  color: $color_mid_blue !important;
+}
+.bg_color_mid_blue{
+  background-color: $color_mid_blue !important;
+}
+
+.color_ash{
+  color: $color_ash !important;
+}
+.bg_color_ash{
+  background-color: $color_ash !important;
+}
+
+.color_grey{
+  color: $color_grey !important;
+}
+.bg_color_grey{
+  background-color: $color_grey !important;
+}
+
+.color_light_ash{
+  color: $color_light_ash !important;
+}
+.bg_color_light_ash{
+  background-color: $color_light_ash !important;
+}
+
+.color_success{
+  color: $color_success !important;
+}
+.bg_color_success{
+  background-color: $color_success !important;
+}
+
+.carousel_bg_color{
+  color: $carousel_bg_color !important;
+}
+.carousel_bg_color{
+  background-color: $carousel_bg_color !important;
+}
+
+.flip_img_box_shadow_color{
+  color: $flip_img_box_shadow_color !important;
+}
+.bg_flip_img_box_shadow_color{
+  background-color: $flip_img_box_shadow_color !important;
+}
+
+//brudcrum
+
+.breadcrumb-wrap{
+  li{
+    &:not(:last-child) a {
+      color: $color_black;
+  }
+  &:last-child a {
+      color: $color_primary;
+      cursor: default;
+      font-weight: 500;
+  }
+  &:last-child a:hover {
+      color: $color_primary !important;
+      cursor: default;
+      font-weight: 500;
+  }
+  }
+}
+
+//subnav
+
+.nav-item {
+  .sub-nav{
+    li {
+      a {
+        &:hover, &.current {
+          background: $button_color;
+        }
+      }
+    }
+  }
+}
+
+.img-border-color{
+  border: 3px solid $color_secondary;
+}
+.main-background-image {
+  background-image: url("../../common/images/home_banner.png");
+}
+.enroll-background-image {
+  background-image: url("../../common/images/enroll_banner.png");
+}
+
+//enroll css
+.about-program[data-enroll-type='one-step'] {
+  background-color: $enroll-banner-bg;
+}
+
+.about-program[data-enroll-type='two-step'] {
+  background-color: $enroll-banner-grey;
+}
+
+.about-program-header {
+  color: $color_white;
+  font-family: $enroll-font-family;
+}
+
+.about-program-content {
+  color: $color_white;
+  font-family: $enroll-font-family;
+}
+
+.gift-card[data-enroll-type='one-step'] {
+  background-color: $enroll-banner-bg-light;
+}
+
+.gift-card[data-enroll-type='two-step'] {
+  background-color: $enroll-banner-g-light;
+}
+
+.gift-info {
+  color: $color_white;
+  font-family: $enroll-font-family;
+}
+
+.gift-button {
+  color: $color_white;
+}
+
+.enroll-modal-button {
+  border: 1px solid $color_primary !important;
+}
+
+.enroll-modal-button:hover {
+  background-color: $color_primary !important;
+  color: $color_white !important;
+}
+
+.select-option {
+  font-family: $enroll-font-family;
+}

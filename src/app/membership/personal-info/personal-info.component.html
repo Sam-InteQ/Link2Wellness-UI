@@ -1,0 +1,374 @@
+<div class="tab-content-wrap personal-info">
+  <p class="success-msg-wrap center-align" *ngIf="success_msg">
+    {{ success_msg }}
+  </p>
+  <p class="error-msg-wrap text-danger" *ngIf="show_error_msg">
+    {{ error_msg }}
+  </p>
+  <div class="loading-icon" *ngIf="show_loading"></div>
+  <div class="row">
+    <div class="col-md-12">
+      <div class="personal-info-form">
+        <form [class.edit]="is_edit" [formGroup]="personalInfo" novalidate>
+          <div class="row form-group">
+            <div class="col-lg-2">{{ 'editProfile.email' | translate }}</div>
+            <div class="col-lg-4">
+              <input
+                [ngClass]="{ 'is-invalid': form_submitted && f.email.errors }"
+                type="email"
+                i18n-placeholder="@@profile_email_placeholder"
+                placeholder="{{ 'editProfile.emailph' | translate }}"
+                class="form-control"
+                id="email"
+                name="email"
+                formControlName="email"
+              />
+              <div *ngIf="form_submitted && f.email.errors">
+                <small
+                  i18n="@@req_field_error"
+                  class="form-text text-danger"
+                  *ngIf="f.email.errors.required"
+                  >{{ 'editProfile.emailreq' | translate }}</small
+                >
+                <small
+                  i18n="@@email_field_error"
+                  class="form-text text-danger"
+                  *ngIf="f.email.errors.pattern && !f.email.errors.required"
+                  >{{ 'editProfile.emailInvalid' | translate }}</small
+                >
+                <small
+                class="form-text text-danger"
+                *ngIf="f.email.errors.maxlength"
+              >
+              {{ 'editProfile.emailValid' | translate }}
+              </small>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="row">
+              <div class="col-lg-2">{{ 'editProfile.firstName' | translate }}</div>
+              <div class="col-lg-4 para-space">
+                <input
+                  [ngClass]="{
+                    'is-invalid': form_submitted && f.fname.errors
+                  }"
+                  type="text"
+                  i18n-placeholder="@@profile_fn_placeholder"
+                  placeholder="{{ 'editProfile.fnph' | translate }}"
+                  class="form-control"
+                  id="fname"
+                  name="fname"
+                  formControlName="fname"
+                />
+                <div *ngIf="form_submitted && f.fname.errors">
+                  <small
+                    i18n="@@req_field_error"
+                    class="form-text text-danger"
+                    *ngIf="
+                      f.fname.errors.required || f.fname.errors.customRequired
+                    "
+                    >{{ 'editProfile.fnReq' | translate }}</small
+                  >
+                  <small
+                    class="form-text text-danger"
+                    *ngIf="f.fname.errors.pattern"
+                    >{{ 'editProfile.fnValid1' | translate }}</small
+                  >
+                  <small
+                    class="form-text text-danger"
+                    *ngIf="f.fname.errors.maxlength"
+                  >
+                  {{ 'editProfile.fnValid2' | translate }}
+                  </small>
+                </div>
+              </div>
+              <div class="col-lg-2">{{ 'editProfile.lastName' | translate }}</div>
+              <div class="col-lg-4">
+                <input
+                  [ngClass]="{
+                    'is-invalid': form_submitted && f.lname.errors
+                  }"
+                  type="text"
+                  i18n-placeholder="@@profile_ln_placeholder"
+                  placeholder="{{ 'editProfile.lnph' | translate }}"
+                  class="form-control"
+                  id="lname"
+                  name="lname"
+                  formControlName="lname"
+                />
+                <div *ngIf="form_submitted && f.lname.errors">
+                  <small
+                    i18n="@@req_field_error"
+                    class="form-text text-danger"
+                    *ngIf="
+                      f.lname.errors.required || f.lname.errors.customRequired
+                    "
+                    >{{ 'editProfile.lnReq' | translate }}</small
+                  >
+                  <small
+                    class="form-text text-danger"
+                    *ngIf="f.lname.errors.pattern"
+                    >{{ 'editProfile.lnValid1' | translate }}</small
+                  >
+                  <small
+                    class="form-text text-danger"
+                    *ngIf="f.lname.errors.maxlength"
+                  >
+                  {{ 'editProfile.lnValid2' | translate }}
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="row">
+              <div class="col-lg-2">{{ 'editProfile.phone1' | translate }}</div>
+              <div class="col-lg-4 para-space">
+                <input
+                [ngClass]="{
+                  'is-invalid': form_submitted && f.phone1.errors
+                  }"
+                  type="text"
+                  i18n-placeholder="@@profile_pri_phone_placeholder"
+                  placeholder="{{ 'editProfile.phone1ph' | translate }}"
+                  class="form-control"
+                  id="phone1"
+                  name="phone1"
+                  formControlName="phone1"
+                />
+                <div *ngIf="form_submitted && f.phone1.errors">
+                  <small
+                    i18n="@@req_field_error"
+                    class="form-text text-danger"
+                    *ngIf="
+                      f.phone1.errors.required || f.phone1.errors.customRequired
+                    "
+                    >{{ 'editProfile.phone1Req' | translate }}</small
+                  >
+                  <small
+                    class="form-text text-danger"
+                    *ngIf="f.phone1.errors.maxlength"
+                  >
+                  {{ 'editProfile.phonme1Valid' | translate }}
+                  </small>
+                  <small
+                    i18n="@@email_field_error"
+                    class="form-text text-danger"
+                    *ngIf="f.phone1.errors.pattern"
+                    >{{ 'editProfile.phone1Invalid' | translate }}</small
+                  >
+                </div>
+              </div>
+              <div class="col-lg-2">{{ 'editProfile.phone2' | translate }}</div>
+              <div class="col-lg-4">
+                <input
+                  type="text"
+                  i18n-placeholder="@@profile_alt_phone_placeholder"
+                  placeholder="{{ 'editProfile.phone2ph' | translate }}"
+                  class="form-control"
+                  id="phone2"
+                  name="phone2"
+                  formControlName="phone2"
+                />
+                <div *ngIf="form_submitted && f.phone2.errors">
+                  <small
+                    class="form-text text-danger"
+                    *ngIf="f.phone2.errors.maxlength"
+                  >
+                  {{ 'editProfile.phone2Valid' | translate }}
+                  </small>
+                  <small
+                    i18n="@@email_field_error"
+                    class="form-text text-danger"
+                    *ngIf="f.phone2.errors.pattern"
+                    >{{ 'editProfile.phone2Invalid' | translate }}</small
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="row">
+              <div class="col-lg-2 pr-0">{{ 'editProfile.add1' | translate }}</div>
+              <div class="col-lg-4 para-space">
+                <input
+                  [ngClass]="{
+                    'is-invalid': form_submitted && f.addr1.errors
+                  }"
+                  type="text"
+                  i18n-placeholder="@@profile_addr1_placeholder"
+                  placeholder="{{ 'editProfile.add1ph' | translate }}"
+                  class="form-control"
+                  id="addr1"
+                  name="addr1"
+                  formControlName="addr1"
+                />
+                <div *ngIf="form_submitted && f.addr1.errors">
+                  <small
+                    class="form-text text-danger"
+                    *ngIf="
+                      f.addr1.errors.required || f.addr1.errors.customRequired
+                    "
+                  >
+                  {{ 'editProfile.add1Req' | translate }}
+                  </small>
+                  <small
+                    class="form-text text-danger"
+                    *ngIf="f.addr1.errors.maxlength"
+                  >
+                  {{ 'editProfile.add1Valid' | translate }}
+                  </small>
+                </div>
+              </div>
+              <div class="col-lg-2 pr-0">{{ 'editProfile.add2' | translate }}</div>
+              <div class="col-lg-4">
+                <input
+                  type="text"
+                  [ngClass]="{
+                    'is-invalid': form_submitted && f.addr2.errors
+                  }"
+                  i18n-placeholder="@@profile_addr2_placeholder"
+                  placeholder="{{ 'editProfile.add2ph' | translate }}"
+                  class="form-control"
+                  id="addr2"
+                  name="addr2"
+                  formControlName="addr2"
+                />
+                <div *ngIf="form_submitted && f.addr2.errors">
+                  <small
+                    class="form-text text-danger"
+                    *ngIf="f.addr2.errors.maxlength"
+                  >
+                  {{ 'editProfile.add2Valid' | translate }}
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="row">
+              <div class="col-lg-2">{{ 'editProfile.city' | translate }}</div>
+              <div class="col-lg-4 para-space">
+                <input
+                  type="text"
+                  [ngClass]="{
+                    'is-invalid': form_submitted && f.city.errors
+                  }"
+                  i18n-placeholder="@@profile_city_placeholder"
+                  placeholder="{{ 'editProfile.cityph' | translate }}"
+                  class="form-control"
+                  id="city"
+                  name="city"
+                  formControlName="city"
+                />
+                <div *ngIf="form_submitted && f.city.errors">
+                  <small
+                    i18n="@@req_field_error"
+                    class="form-text text-danger"
+                    *ngIf="
+                      f.city.errors.required || f.city.errors.customRequired
+                    "
+                    >{{ 'editProfile.cityReq' | translate }}</small
+                  >
+                  <small
+                    class="form-text text-danger"
+                    *ngIf="f.city.errors.maxlength"
+                  >
+                  {{ 'editProfile.cityValid1' | translate }}
+                  </small>
+                  <small
+                    class="form-text text-danger"
+                    *ngIf="f.city.errors.pattern"
+                  >
+                  {{ 'editProfile.cityValid2' | translate }}
+                  </small>
+                </div>
+              </div>
+              <div class="col-lg-2">{{ 'editProfile.state' | translate }}</div>
+              <div class="col-lg-4">
+                <select
+                  class="form-control"
+                  formControlName="state_province"
+                  [ngClass]="{
+                    'is-invalid': form_submitted && f.state_province.errors
+                  }"
+                >
+                  <option class="select-option" value="" disabled selected>
+                    State
+                  </option>
+                  <option
+                    class="select-option"
+                    *ngFor="let state of states"
+                    [value]="state.code"
+                  >
+                    {{ state.name }}
+                  </option>
+                </select>
+                <div *ngIf="form_submitted && f.state_province.errors">
+                  <small
+                    class="form-text text-danger"
+                    *ngIf="f.state_province.errors.required"
+                    >{{ 'editProfile.stateReq' | translate }}</small
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <div class="row">
+              <div class="col-lg-2">{{ 'editProfile.zip' | translate }}</div>
+              <div class="col-lg-4">
+                <input
+                  [ngClass]="{
+                    'is-invalid': form_submitted && f.zip1.errors
+                  }"
+                  type="text"
+                  i18n-placeholder="@@profile_zip_placeholder"
+                  placeholder="{{ 'editProfile.zipph' | translate }}"
+                  class="form-control"
+                  id="zip"
+                  name="zip"
+                  formControlName="zip1"
+                />
+                <div *ngIf="form_submitted && f.zip1.errors">
+                  <small
+                    i18n="@@req_field_error"
+                    class="form-text text-danger"
+                    *ngIf="
+                      f.zip1.errors.required || f.zip1.errors.customRequired
+                    "
+                    >{{ 'editProfile.zipReq' | translate }}</small
+                  >
+                  <small
+                    class="form-text text-danger"
+                    *ngIf="f.zip1.errors.pattern"
+                    >{{ 'editProfile.zipInvalid' | translate }}</small
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="user-btn-wrap right-align">
+    <button
+      *ngIf="is_edit"
+      i18n="@@cancel_edit_btn"
+      class="btn btn-primary button_color_secondary edit-btn"
+      (click)="cancelEdit()"
+    >
+    {{ 'editProfile.cancel' | translate }}
+    </button>
+    <button
+      *ngIf="is_edit"
+      i18n="@@update_profile_btn"
+      class="btn btn-primary user-btn fill button_color"
+      (click)="saveInfo(personalInfo)"
+    >
+    {{ 'editProfile.save' | translate }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+<div class="container-fluid enroll-content" [ngClass]="{'enroll-bg-complete' : isTwoStepComplete, 'enroll-bg-position': !isTwoStepComplete}">
+    <div class="container enroll-form-container">
+        <div class="row enroll-contents">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>
+<div class="container-fluid" *ngIf="!isTwoStepComplete">
+    <div class="text-align-center container pt-20 pb-20 benefits-lists">
+        <div class="benefits-header row">
+            <div class="col-lg-4 col-md-4">
+               <hr class="border-color">
+            </div>
+            <div class="col-lg-4 col-md-4">
+                <p class="benefits-title">Benefits of using Link2Wellness!</p>
+            </div>
+            <div class="col-lg-4 col-md-4">
+               <hr class="border-color">
+            </div>
+        </div>
+        <div class="benefits row" *ngIf="benefits.length > 0">
+            <div class="flip-img-container container">
+                <div class="flip-box" *ngFor="let benefit of benefits; let j = index">
+                    <div class="slid-container">
+                        <img src="{{benefitsImageBaseUrl + '/' + benefit.image}}" alt="Cash Back Mall" class="benefit-image"/>
+                        <div class="flip-img-title">
+                          <p class="benefit-title">{{benefit.title}}</p>
+                        </div>
+                        <div class="overlay">
+                            <div class="text">
+                                <h4><strong>{{benefit.title}}</strong></h4>
+                                <p>
+                                  {{benefit.content}}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="no-benefits-message" *ngIf="benefits.length === 0">
+            <span>No benefits!</span>
+        </div>
+    </div>
+</div>

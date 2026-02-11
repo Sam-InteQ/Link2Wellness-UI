@@ -1,0 +1,447 @@
+<header>
+  <div class="top-section bg_color_secondary">
+    <div class="container">
+      <div class="align-right pt-6">
+      <div *ngIf="!is_sso">
+        <a
+          *ngIf="!isLoggedIn"
+          routerLink="/login"
+          class="bt header_button_bg_color"
+        >
+          <span class="bt-text">{{ 'header.login' | translate }}</span>
+        </a>
+        <a
+          *ngIf="!isLoggedIn"
+          routerLink="/register"
+          class="bt header_button_bg_color"
+        >
+          <span class="bt-text">{{ 'header.register' | translate }}</span>
+        </a>
+      </div>  
+        <a
+          href="javascript:void(0)"
+          *ngIf="isLoggedIn"
+          (click)="signoutSubmit()"
+          class="bt header_button_bg_color"
+        >
+          <span class="bt-text">{{ 'header.logout' | translate }}</span>
+        </a>
+      </div>
+    </div>
+
+  </div>  
+
+  <div *ngIf="(isLoggedIn && ( telemed_val_ad == 'true' || isCombinedUser))" class="row container logo-div">
+    <div class="col-12 col-md-12 col-lg-12">
+      <a class="combined-logo" routerLink="/"
+      ><img *ngIf="lang !== 'es'"
+        class="align-left"
+        src="../../assets/common/images/combined-ins-logo.png"
+      />
+      <img *ngIf="lang == 'es'"
+        class="align-left"
+        src="../../assets/common/images/CI_Chubb_spanish2_CMYK.png"
+      />
+      </a>
+      <!-- <a class="logo-container justify-end" routerLink="/">
+        <img class="align-left" src="{{primaryLogoPath}}" />
+        <ng-container *ngIf="commonService.getSelectedClient() != 'default'">
+          <span>by</span>
+          <img class="secondary_logo" />
+        </ng-container>
+      </a> -->
+    </div>
+    <!-- <div class="px-0 col-6 col-md-6 col-lg-2 profile-container" >
+      <div class="btn-group profile-wrapper" dropdown>
+        <span class="profile-name">{{ name }}</span>
+        <img
+          class="profile-icons" style="width: 33px;height: 33px;"
+          src="../../assets/common/images/head-profile.png"
+          alt="Profile"
+        />
+        <div *ngIf="!is_sso">
+        <button
+          id="button-split"
+          type="button"
+          dropdownToggle
+          style="padding-left: 5px !important;"
+          class="btn dropdown-toggle dropdown-toggle-split color_primary"
+          aria-controls="dropdown-split"
+        >
+          <span class="caret"></span>
+          <span class="sr-only">Split button!</span>
+        </button>
+        <ul
+          id="dropdown-split"
+          *dropdownMenu
+          class="dropdown-menu"
+          role="menu"
+          aria-labelledby="button-split"
+        >
+          <li role="menuitem">
+            <a class="dropdown-item" routerLink="/membership"
+              ><img
+                class="icons" style="margin-bottom: 0px;"
+                src="../../assets/common/images/head-account.png"
+                alt="Profile"
+              />
+              <span style="font-size: 12px;" class="mem-profile-name">{{ 'header.mymembership' | translate }}</span></a
+            >
+          </li>
+          <li>
+            <a class="dropdown-item" routerLink="/membership_agreement"><img
+              class="icons" style="margin-bottom: 0px;width: 34px;"
+              src="../../assets/common/images/membership_agreement.png"
+              alt="Profile"
+            /> <span style="font-size: 12px;" class="mem-profile-name">{{ 'header.membershipagreement' | translate }}</span></a>
+          </li>
+        </ul>
+        </div>
+      </div>
+    </div> -->
+  </div>
+
+  <div *ngIf="(isLoggedIn && !isCombinedUser) || isCombinedMemberCardPage()" class="row container logo-div">
+    <div class="col-12 col-md-12 col-lg-12">
+      <a class="logo-container justify-end" routerLink="/">
+        <img class="align-left" src="{{primaryLogoPath}}" />
+        <ng-container *ngIf="commonService.getSelectedClient() != 'default'">
+          <span>by</span>
+          <img class="secondary_logo" />
+        </ng-container>
+      </a>
+    </div>
+  </div>
+
+  <div *ngIf="(!isLoggedIn) && !isCombinedMemberCardPage()" class="container logo-div">
+    <a class="logo-container" routerLink="/">
+      <img class="align-left" src="{{primaryLogoPath}}" />
+      <ng-container *ngIf="commonService.getSelectedClient() != 'default'">
+          <span>by</span>
+          <img class="secondary_logo" />
+      </ng-container>
+    </a>
+  </div>
+  <div
+    class="custom-nav-bar bg_color_primary"
+    [ngClass]="{ 'custom-nav-bar-after-login': isLoggedIn }"
+  >
+    <nav
+      class="container p-0 custom-nav-bar bg_color_primary primary-nav-bar navbar navbar-expand-lg pt-0"
+    >
+      <div class="row respo-logo-row">
+        <div class="col-9">
+          <a
+            *ngIf="isLoggedIn"
+            class="navbar-brand mainLogo pt-64"
+            routerLink="/"
+          >
+            <img *ngIf="isLoggedIn && !isSpanish && isCombinedUser"
+            class="align-left pt-15 logo-mini combined-logo"
+            src="../../assets/common/images/combined-ins-logo.png"
+            />
+            <img *ngIf="isLoggedIn && isSpanish && isCombinedUser"
+            class="align-left pt-15 logo-mini combined-logo"
+            src="../../assets/common/images/CI_Chubb_spanish2_CMYK.png"
+            />
+            <img              
+              class="resp-logo logo-mini CorSelect Logo"
+              src="{{primaryLogoPath}}"
+              *ngIf="!isCombinedUser"
+            />
+            <img
+              *ngIf="isLoggedIn && !isCombinedUser"
+              class="resp-logo logo-mini CorSelect Logo secondary_logo"
+            />
+          </a>
+          <a
+            *ngIf="!isLoggedIn"
+            class="navbar-brand mainLogo pt-64"
+            routerLink="/"
+          >
+            <img
+              style="padding-bottom: 20px"
+              class="resp-logo logo-mini CorSelect Logo"
+              src="{{primaryLogoPath}}"
+            />
+          </a>
+        </div>
+        <div class="col-3">
+          <a class="toggleLogo" (click)="toggleSideNav()">
+            <img
+              class="xsMenu menu menu_icon"
+              [class.active]="!is_selected"
+              [class.inactive]="is_selected"
+            />
+            <img
+              class="xsMenu menu menu_close"
+              [class.active]="is_selected"
+              [class.inactive]="!is_selected"
+            />
+          </a>
+        </div>
+      </div>
+      <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ml-auto">
+          <li class="nav-item" *ngIf="!is_single_benefit">
+            <a
+              class="nav-link primary-nav-link"
+              routerLinkActive="current"
+              routerLink="/home"
+              ><img class="icons icon-home" />
+              <span class="white-color">{{ 'header.home' | translate }}</span></a
+            >
+          </li>
+
+          <li class="nav-item" *ngIf="isLoggedIn && !is_single_benefit">
+            <a
+              class="nav-link primary-nav-link"
+              [ngClass]="{'current': (cashbackAssActive && cashbackAssActive.isActive) || (telemedicineAssActive && telemedicineAssActive.isActive) || (telemedicineNewActive && telemedicineNewActive.isActive) || (telemedicineValueAdActive && telemedicineValueAdActive.isActive) || (groceryActive && groceryActive.isActive) || (gymv2Active && gymv2Active.isActive) || (gymActive && gymActive.isActive) || (hotelActive && hotelActive.isActive) || (carActive && carActive.isActive) || (weightActive && weightActive.isActive) || (savingsActive && savingsActive.isActive) || (funActive && funActive.isActive) || (spaActive && spaActive.isActive) || (movieActive && movieActive.isActive)}"
+            >
+              <img class="icons icon-dollar" />
+              <span class="white-color"
+                >{{ 'header.waystosave' | translate }}</span
+              >
+            </a>
+            <ul class="sub-nav bg_primary" role="menu">
+              <!-- <li [class.d-none]="!(showBenefit(environmentVars.benefits.telemedicine))">
+                  <a routerLinkActive="current" #cashbackAssActive="routerLinkActive" routerLink="/telemedicine" class="sub-nav-link">{{ 'header.telemedicine' | translate }}</a>
+              </li> -->
+              <li [class.d-none]="!(showBenefit(environmentVars.benefits.telelmedicine_new))">
+                <a routerLinkActive="current" #telemedicineAssActive="routerLinkActive" routerLink="/telemed" class="sub-nav-link">{{ 'header.telemedicine' | translate }}</a>
+              </li>
+              <li [class.d-none]="!(showBenefit(environmentVars.benefits.telemdicine_sesame))">
+                <a routerLinkActive="current" #telemedicineNewActive="routerLinkActive" routerLink="/newtelemed" class="sub-nav-link">{{ 'header.telemedicine' | translate }}</a>
+              </li>
+              <li [class.d-none]="!(showBenefit(environmentVars.benefits.telemedicine_value_ad))">
+                <a routerLinkActive="current" #telemedicineValueAdActive="routerLinkActive" routerLink="/telemed_value_ad" class="sub-nav-link">{{ 'header.telemedicine' | translate }}</a>
+              </li>
+              <li [class.d-none]="!(showBenefit(environmentVars.benefits.prescription_discounts))">
+                <a routerLinkActive="current" #gymActive="routerLinkActive" routerLink="/prescription_discounts" class="sub-nav-link">{{ 'header.prescDiscounts' | translate }}</a>
+              </li>
+              <li [class.d-none]="!(showBenefit(environmentVars.benefits.gym_healthclub_initiation_fee))">
+                <a routerLinkActive="current" #carActive="routerLinkActive" routerLink="/gym_healthclub_initiation_fee" class="sub-nav-link">{{ 'header.gymInitiation' | translate }}</a>
+              </li>
+              <li [class.d-none]="!(showBenefit(environmentVars.benefits.otc_medicines))">
+                <a routerLinkActive="current" #hotelActive="routerLinkActive" routerLink="/otc_medicines" class="sub-nav-link">{{ 'header.medicine' | translate }}</a>
+              </li>
+              <li [class.d-none]="!(showBenefit(environmentVars.benefits.vitamins_rebates))">
+                <a routerLinkActive="current" #groceryActive="routerLinkActive" routerLink="/vitamins_rebates" class="sub-nav-link">{{ 'header.vitamins' | translate }}</a>
+              </li>
+              <li [class.d-none]="!(showBenefit(environmentVars.benefits.gym_healthclub_monthly_fees))">
+                <a routerLinkActive="current" #weightActive="routerLinkActive" routerLink="/gym_healthclub_monthly_fees" class="sub-nav-link">{{ 'header.gymMonthly' | translate }}</a>
+              </li>
+              
+            </ul>
+          </li>
+          <li class="nav-item" *ngIf="isLoggedIn && is_single_benefit">
+            <a
+              class="nav-link primary-nav-link"
+              routerLinkActive="current"
+              [routerLink]="singleBenefitPath"
+            >
+              <img class="icons icon-dollar" />
+              <span class="white-color"
+                >{{ 'header.myBenefit' | translate }}</span
+              >
+            </a>
+          
+          </li>
+
+          <li class="nav-item" *ngIf="isLoggedIn">
+            <a
+              class="nav-link primary-nav-link"
+              routerLinkActive="current"
+              routerLink="/membership"
+            >
+              <img
+                class="icons"
+                src="assets/common/images/icon-membership.png"
+              />
+              <span class="white-color" i18n="@@mymembership">{{ 'header.membership' | translate }}</span>
+              </a>
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link primary-nav-link"
+              routerLinkActive="current"
+              routerLink="/faq"
+            >
+              <img class="icons icon-faq" />
+              <span class="white-color">{{ 'header.faq' | translate }}</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a
+              class="nav-link primary-nav-link"
+              routerLinkActive="current"
+              routerLink="/contact_us"
+            >
+              <img class="icons icon-contact" />
+              <span class="white-color">{{ 'header.contactus' | translate }}</span></a
+            >
+          </li>
+          <li class="nav-item">
+            <a 
+              class="nav-link primary-nav-link"
+              href="javascript:void(0)"
+              (click)="switchLanguage()"
+            >
+              <span id="lang" class="white-color">{{ buttonText }}</span></a
+            >
+          </li> 
+
+          <!-- <li class="nav-item">
+            <a *ngIf="!isLoggedIn"
+              class="nav-link primary-nav-link"
+              routerLinkActive="current"
+              (click)="translate()"
+            >
+              <span id="lang" class="white-color">{{ 'header.language' | translate }}</span></a
+            >
+          </li> -->
+        </ul>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-----------------------Responsive header section------------------------------>
+<aside
+  class="respSideNav"
+  [class.enabled]="is_selected"
+  [class.disabled]="!is_selected"
+>
+  <section class="sidebar">
+    <ul class="sidebar-menu tree">
+      <li class="treeview" *ngIf="!isHomePage">
+        <a
+          routerLinkActive="current"
+          (click)="toggleSideNav()"
+          routerLink="/home"
+          class="black-color"
+          >{{ 'header.home' | translate }}</a
+        >
+      </li>
+
+      <li *ngIf="isLoggedIn && !is_single_benefit" class="treeview" dropdown >
+        <a class="dropdown-toggle" (click)="toggleSubMenu()" aria-controls="benefits-link-dropdown">
+            <span class="sel-benefit">{{ 'header.waystosave' | translate }}</span>
+            <span class="caret"></span>
+        </a>
+        <ul class="treeview-sub-menu" [class.hide]="!is_sub_menu_visible">
+          <!-- <li [class.d-none]="!(showBenefit(environmentVars.benefits.telemedicine))">
+            <a routerLinkActive="current" (click)="toggleSideNav()" #cashbackAssActive="routerLinkActive" routerLink="/telemedicine" class="sub-nav-link">{{ 'header.telemedicine' | translate }}</a>
+        </li> -->
+        <li [class.d-none]="!(showBenefit(environmentVars.benefits.telelmedicine_new))">
+          <a routerLinkActive="current" (click)="toggleSideNav()" #telemedicineAssActive="routerLinkActive" routerLink="/telemed" class="sub-nav-link">{{ 'header.telemedicine' | translate }}</a>
+        </li>
+        <li [class.d-none]="!(showBenefit(environmentVars.benefits.telemdicine_sesame))">
+          <a routerLinkActive="current" (click)="toggleSideNav()" #telemedicineNewActive="routerLinkActive" routerLink="/newtelemed" class="sub-nav-link">{{ 'header.telemedicine' | translate }}</a>
+        </li>
+        <li [class.d-none]="!(showBenefit(environmentVars.benefits.telemedicine_value_ad))">
+          <a routerLinkActive="current" (click)="toggleSideNav()" #telemedicineValueAdActive="routerLinkActive" routerLink="/telemed_value_ad" class="sub-nav-link">{{ 'header.telemedicine' | translate }}</a>
+        </li>
+        <li [class.d-none]="!(showBenefit(environmentVars.benefits.prescription_discounts))">
+          <a routerLinkActive="current" (click)="toggleSideNav()" #gymActive="routerLinkActive" routerLink="/prescription_discounts" class="sub-nav-link">{{ 'header.prescDiscounts' | translate }}</a>
+        </li>
+        <li [class.d-none]="!(showBenefit(environmentVars.benefits.gym_healthclub_initiation_fee))">
+          <a routerLinkActive="current" (click)="toggleSideNav()" #carActive="routerLinkActive" routerLink="/gym_healthclub_initiation_fee" class="sub-nav-link">{{ 'header.gymInitiation' | translate }}</a>
+        </li>
+        <li [class.d-none]="!(showBenefit(environmentVars.benefits.otc_medicines))">
+          <a routerLinkActive="current" (click)="toggleSideNav()" #hotelActive="routerLinkActive" routerLink="/otc_medicines" class="sub-nav-link">{{ 'header.medicine' | translate }}</a>
+        </li>
+        <li [class.d-none]="!(showBenefit(environmentVars.benefits.vitamins_rebates))">
+          <a routerLinkActive="current" (click)="toggleSideNav()" #groceryActive="routerLinkActive" routerLink="/vitamins_rebates" class="sub-nav-link">{{ 'header.vitamins' | translate }}</a>
+        </li>
+        <li [class.d-none]="!(showBenefit(environmentVars.benefits.gym_healthclub_monthly_fees))">
+          <a routerLinkActive="current" (click)="toggleSideNav()" #weightActive="routerLinkActive" routerLink="/gym_healthclub_monthly_fees" class="sub-nav-link">{{ 'header.gymMonthly' | translate }}</a>
+        </li>
+
+        </ul>
+    </li>
+
+    <li *ngIf="isLoggedIn && is_single_benefit" class="treeview" >
+      <a 
+          routerLinkActive="current"
+          (click)="toggleSideNav()"
+          [routerLink]="singleBenefitPath"
+          class="black-color"
+          >{{ 'header.myBenefit' | translate }}
+      </a>
+  </li>
+
+      <li class="treeview" *ngIf="isLoggedIn">
+        <a
+          routerLinkActive="current"
+          (click)="toggleSideNav()"
+          routerLink="/membership"
+          class="black-color"
+          >{{ 'header.membership' | translate }}</a
+        >
+      </li>
+      <li class="treeview">
+        <a
+          routerLinkActive="current"
+          (click)="toggleSideNav()"
+          routerLink="/faq"
+          class="black-color"
+          >{{ 'header.faq' | translate }}</a
+        >
+      </li>
+      <li class="treeview">
+        <a
+          routerLinkActive="current"
+          (click)="toggleSideNav()"
+          routerLink="/contact_us"
+          class="black-color"
+          >{{ 'header.contactus' | translate }}</a
+        >
+      </li>
+      <li class="treeview">
+        <a 
+          class="black-color"
+          href="javascript:void(0)"
+          (click)="switchLanguage()"
+        >
+          <span class="black-color" id="lang">{{ buttonText }}</span></a
+        >
+      </li>
+
+      <!-- <li class="treeview">
+        <a *ngIf="!isLoggedIn"
+          class="black-color"
+          routerLinkActive="current"
+          (click)="translate()"
+        >
+          <span class="black-color" id="lang">{{ 'header.language' | translate }}</span></a
+        >
+      </li> -->
+      <li class="treeview" *ngIf="!isLoggedIn">
+        <a
+          class="black-color"
+          (click)="toggleSideNav()"
+          routerLink="/register"
+          >{{ 'header.register' | translate }}</a
+        >
+      </li>
+      <li class="treeview" *ngIf="!isLoggedIn">
+        <a
+          class="black-color"
+          (click)="toggleSideNav()"
+          routerLink="/login"
+          >{{ 'header.login' | translate }}</a
+        >
+      </li>
+
+      <li class="treeview" *ngIf="isLoggedIn">
+        <a
+          class="black-color"
+          (click)="toggleSideNav()"
+          (click)="signoutSubmit()"
+          >{{ 'header.logout' | translate }}</a
+        >
+      </li>
+    </ul>
+  </section>
+</aside>

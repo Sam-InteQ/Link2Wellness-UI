@@ -1,0 +1,54 @@
+<div class="card-page-wrap">
+    <div *ngIf="tokenAvailable">
+        <div class="loading-icon" *ngIf="show_loading"></div>
+        <div [class.hide]="show_loading || error" class="innerpage-wrap">
+            <div class="container">
+                <div class="card">
+                <div class="membership-front-card">
+                    <div class="card-img">
+                        <!-- <img [class.hide]="!combined_user" src="../../../assets/common/images/front_card.png">
+                        <img [class.hide]="combined_user" src="../../../assets/common/images/front_card.png"> -->
+                        <img *ngIf="!isSpanish && combined_user" src="../../../assets/common/images/front_card.png">
+                        <img *ngIf="!isSpanish && !combined_user" src="../../../assets/common/images/front_card_noncmb.png">
+
+                        <img *ngIf="isSpanish && combined_user" src="../../../assets/common/images/front_card_es.png">
+                        <img *ngIf="isSpanish && !combined_user" src="../../../assets/common/images/front_card_es_noncmb.png">
+                    </div>
+                    <div class="member-data-wrap">
+                        <div class="member-name"><span class="name-content"><b>{{first_name}} {{last_name}}</b></span></div>
+                        <div class="member-id">{{ 'printCard.memId' | translate }} {{member_id}}</div>
+                        <div class="coverage padding-top"><span class="name-content">{{ 'printCard.coverage' | translate }} </span>Family</div>
+                        <div class="coverage"><span class="name-content">{{ 'printCard.custSer' | translate }} </span>1-866-884-2205</div>
+                    </div>
+                        
+                </div>
+                
+                <div class="membership-back-card">
+                    <img *ngIf="!isSpanish" class="bg-border" src="../../../assets/common/images/back_card.png">
+                    <img *ngIf="isSpanish" class="bg-border" src="../../../assets/common/images/back_card_es.png">
+                    <p *ngIf="phonenumber" class="back-card-deatils">
+                        <center><b>{{ 'printCard.desc' | translate }}</b><br />{{ isTelemed ? ('printCard.new_call_num' | translate) : ('printCard.call_num' | translate) }}<br/>
+                            <b>{{ 'printCard.visit' | translate }}
+                            <a *ngIf="!isSpanish" href="https://{{web_domain}}/" target="_blank">{{web_domain}}</a>
+                            <a *ngIf="isSpanish" href="https://{{web_domain}}/ES" target="_blank">{{web_domain}}/ES</a>
+                        </b><br class="none" /><br /></center>
+                        <span><b>Rx Bin #:</b> 013824</span>
+                        <span style="padding-left:6em"><b>Group #:</b> UMGL2W1</span><br />
+                        <span><b>Rx Group ID:</b> CICUMGL2W1</span><br />
+                        <span><b>Rx ID#:</b> {{rxId}}</span><br />
+                        <span><b>Rx Claims Processor: </b>United Networks of America</span><br/>
+                        <span><b>{{ 'printCard.RxcustSer' | translate }}</b> 1-877-321-6755</span><br />
+                        <span><b>{{ 'printCard.call' | translate }}</b> 1-800-223-2146</span>
+                    </p>
+                </div>
+                </div>
+                    <div class="print-button-main">
+                        <div i18n="@@print-btn" class="print-button" (click)="print()">{{ 'printCard.printBtn' | translate }}</div>
+                    </div>
+            
+            
+            </div>
+        </div>
+    </div>
+    <div class="token-response" *ngIf="!tokenAvailable">Token Not Found</div>
+    <div class="token-response text-danger" *ngIf="error">{{error}}</div>

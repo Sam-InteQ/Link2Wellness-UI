@@ -1,0 +1,40 @@
+<div>
+    <div class="empty-space"></div>
+    <div
+      class="innerpage-wrap container"
+      style="padding-top: 30px; padding-bottom: 30px"
+    >
+      <div class="page-text">
+        <div>
+            <h4>Cash Back Mall</h4>
+            <p>Unlimited cash back savings at over 1,000 online retailers</p>
+        </div>
+
+        <div>
+            <h4>Gym and Fitness Center Savings</h4>
+            <p>Save on initiation fees with Global Fit</p>
+        </div>
+        
+        <div *ngIf="isValidBenefit('MERSPA')">
+            <h4>Magazines</h4>
+            <p>
+              Receive a one-year subscription to a magazine of your choice from three
+              different titles
+            </p>
+        </div>
+        <div *ngIf="isValidBenefit('INETHOT')">
+            <h4>Hotel Discounts</h4>
+            <p>
+              Save up to 25% off Best Available Rates at participating hotels
+            </p>
+        </div>
+        <div *ngIf="isValidBenefit('INETCAR')">
+            <h4>Car Rental Discounts</h4>
+            <p>
+              Save up to 25% off at participating leading car rental companies
+            </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  

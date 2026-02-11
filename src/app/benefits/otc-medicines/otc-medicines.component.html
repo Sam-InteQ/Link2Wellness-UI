@@ -1,0 +1,122 @@
+<div>
+    <div style="overflow: hidden;">
+      <img *ngIf="!isSpanish" class="image-bg full-width" src="../../assets/common/images/Benefits_BanneOver-the-CounterMedicines.png" />
+      <img *ngIf="isSpanish" class="image-bg full-width" src="../../assets/common/images/spanish_Over-the_Counter_Medicines_banner.png" />
+    </div>
+    <div class="loading-icon" *ngIf="show_loading"></div>
+    <div class="innerpage-wrap container benefit-page" style="padding-top: 30px;">
+      <!-- <app-breadcrumb [links]="links"></app-breadcrumb> -->
+      <h3 class="page-head color_primary">{{ 'otc_medicines.title' | translate }}</h3>
+      <div class="page-text">
+        <p class="title color_primary">
+          {{ 'otc_medicines.desc' | translate }}
+        </p>
+        <p class="error-msg-wrap text-danger" *ngIf="show_error_msg">{{error_msg}}</p>
+        <p class="content">
+          {{ 'otc_medicines.content1' | translate }}
+        </p>
+        <p class="content">
+          {{ 'otc_medicines.content2' | translate }}
+        </p>
+      </div>
+      <div class="page-text">
+        <p class="title color_primary">
+          {{ 'otc_medicines.how_save' | translate }}
+        </p>
+        <p class="content">
+          {{ 'otc_medicines.save_desc' | translate }}
+        </p>
+        <ul class="content_list">
+          <li>
+            <p [innerHTML]="'otc_medicines.save_content' | translate" class="content"></p>
+          </li>
+        </ul>
+
+        <!-- <ng-template #spanish>
+          <div class="page-text">
+            <p class="title color_primary">
+              {{ 'otc_medicines.redeem' | translate }}
+            </p>
+            <p [innerHTML]="'otc_medicines.redeem_content' | translate" class="content">
+            </p>
+          </div>
+          <div class="page-text">
+            <div>
+              <button (click)="save()" class="btn btn-dark save-btn button_color">{{ 'otc_medicines.download_btn' | translate }}</button>
+            </div>
+          </div>
+        </ng-template> -->
+
+        <div class="submit-div" >
+          <p [innerHTML]="'otc_medicines.submit_online_note' | translate" class="content text-left"></p>
+          <div class="page-text">
+            <div class="btn-container pt-25">
+              <button  [routerLink]="['rebateform']" class="btn btn-dark save-btn button_color btn-blue">{{ 'otc_medicines.submit_btn' | translate }}</button>
+            </div>
+          </div>
+          <p *ngIf="!isSpanish" class="mt-24"><b>OR</b></p>
+          <p *ngIf="isSpanish" class="mt-24"><b>O</b></p>
+          <p [innerHTML]="'otc_medicines.download_online_note' | translate" class="content"></p>
+          <div class="page-text">
+            <div class="btn-container pt-25">
+              <button (click)="save()" class="btn btn-dark save-btn button_color btn-blue">{{ 'otc_medicines.download_btn' | translate }}</button>
+            </div>
+          </div>
+
+
+
+          <div class="">
+            <div class=" link-arrow-wrap pt-5">
+                <div class="arrow">
+                    <img src="assets/common/images/pointer.jpg" />
+                </div>
+                <div class="col pt-2" style="padding-right: 0px;padding-left: 15px;">
+                <p class="sub-heading mb-0" i18n="@@ben_travel_reb_mail_head">
+                    {{ 'otc_medicines.emailto' | translate }}
+                </p>
+                <span class="sub-title-content" i18n="@@ben_travel_reb_mail">
+                    <a class="email-link" href="mailto:CustomerService@Link2Wellness.com?subject=Health Club Initiation Fees Redemption" target="_blank">CustomerService&#64;Link2Wellness.com</a> 
+                </span>
+                </div>
+            </div>
+            <div class="">
+              <div class=" link-arrow-wrap pt-5">
+                  <div class="arrow ">
+                      <img src="assets/common/images/pointer.jpg" />
+                  </div>
+                  <div class="col pt-2" style="padding-right: 0px;padding-left: 15px;">
+                  <p class="sub-heading mb-0" i18n="@@ben_travel_reb_mail_head">
+                      {{ 'otc_medicines.mailto' | translate }}
+                  </p>
+                  <span class="sub-title-content" i18n="@@ben_travel_reb_mail">
+                      {{ 'otc_medicines.address_1' | translate }} <br />
+                      {{ 'otc_medicines.pobox' | translate }} <br/>
+                      {{ 'otc_medicines.city&state' | translate }} {{ 'otc_medicines.zip' | translate }}  
+                  </span>
+                  </div>
+              </div>
+            </div>
+            </div>
+        </div>
+
+      </div>
+      <!-- <div class="page-text">
+        <p class="title color_primary">
+          {{ 'otc_medicines.redeem' | translate }}
+        </p>
+        <p [innerHTML]="'otc_medicines.redeem_content' | translate" class="content">
+        </p>
+      </div>
+      <div class="page-text">
+        <div>
+          <button (click)="save()" class="btn btn-dark save-btn button_color">{{ 'otc_medicines.download_btn' | translate }}</button>
+        </div>
+      </div> -->
+      <div class="page-text note-div">
+        <p class="terms-offer-title">{{ 'otc_medicines.offer_terms' | translate }}</p>
+        <p [innerHTML]="'otc_medicines.note' | translate" class="note">
+        </p>
+      </div>
+    </div>
+  </div>
+  

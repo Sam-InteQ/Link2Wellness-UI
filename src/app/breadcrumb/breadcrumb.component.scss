@@ -1,0 +1,33 @@
+$color_black: #000000;
+
+.bg-color{
+    background-color: #eeeeee !important;
+}
+.breadcrumb-wrap {
+    li {
+        a {
+            text-decoration: none !important;
+        }
+    }
+    height: 59px;
+    position: relative;
+    ul {
+        margin-bottom: 0px;
+    padding-top: 18px;
+    padding-left: 0px;
+        list-style-type: none;
+        li {
+            display: inline-block;
+            font-family: 'GothamMedium' !important;
+            font-size: 14px;
+            font-weight: 500 !important;
+            
+        }
+    }
+    .back-btn {
+        padding: 10px 15px;
+        position: absolute;
+        left: -65px;
+        top: 8px;
+    }    
+}

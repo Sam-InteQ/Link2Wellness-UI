@@ -1,0 +1,1078 @@
+<div>
+  <app-breadcrumb [links]="links"></app-breadcrumb>
+  <div class="loading-icon fixed" *ngIf="showLoader"></div>
+  <div class="innerpage-wrap">
+    <div class="container">
+      <h3 class="title" i18n="@@faqContent1">{{ 'faq.title' | translate }}</h3>
+      <div class="page-text">
+        <accordion [isAnimated]="true" [closeOthers]="true" *ngIf="(!telemed_val_ad || telemed_val_ad == 'false' )">
+
+          <accordion-group
+            style="margin-bottom: 10px; background-color: #ffffff"
+            [isOpen]="true"
+          >
+            <button
+              class="btn btn-link btn-block clearfix"
+              accordion-heading
+              type="button"
+            >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div>
+              </span>
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+              <p class="pl-10 color_primary " i18n="@@faqContent2">{{ 'faq.faq1' | translate }}</p>
+            </button>
+            <div class="expand-content" i18n="@@faqContent3">
+              {{ 'faq.faq1content' | translate }}            
+            </div>
+          </accordion-group>
+          <accordion-group
+            style="margin-bottom: 10px; background-color: #ffffff;"
+            [isOpen]="false"
+          >
+            <button
+              class="btn btn-link btn-block clearfix"
+              accordion-heading
+              type="button"
+            >
+            <span class="pull-left float-start plus"
+            ><div class="plus-minus-symbol bg_color_primary">+</div>
+          </span>
+          <span class="pull-left float-start minus"
+            ><div class="plus-minus-symbol bg_color_primary">-</div></span
+          >
+              <p class="pl-10 color_primary" i18n="@@faqContent4">
+                {{ 'faq.faq2' | translate }}
+              </p>
+            </button>
+            <div class="expand-content" i18n="@@faqContent5">
+              <a routerLink="/privacy">{{ 'faq.faq2content' | translate }}</a>
+            </div>
+          </accordion-group>
+
+          <accordion-group
+            style="margin-bottom: 10px; background-color: #ffffff"
+            [isOpen]="false"
+          >
+            <button
+              class="btn btn-link btn-block clearfix"
+              accordion-heading
+              type="button"
+            >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+              <p class="pl-10 color_primary " i18n="@@faqContent4">
+                {{ 'faq.faq3' | translate }}
+              </p>
+            </button>
+            <div *ngIf="phone_number" class="expand-content" i18n="@@faqContent5">
+              {{ 'faq.faq3content' | translate:phonenum_param }}
+            </div>
+          </accordion-group>
+          <accordion-group
+            style="margin-bottom: 10px; background-color: #ffffff"
+            [isOpen]="false"
+            *ngIf="!isLoggedIn"
+          >
+            <button
+              class="btn btn-link btn-block clearfix"
+              accordion-heading
+              type="button"
+            >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+              <p class="pl-10 color_primary " i18n="@@faqContent6">
+                {{ 'faq.faq4' | translate }}
+              </p>
+            </button>
+            <div *ngIf="phone_number" class="expand-content" i18n="@@faqContent7">
+              {{ 'faq.faq4content' | translate:phonenum_param }}
+            </div>
+          </accordion-group>
+          <accordion-group
+            style="margin-bottom: 10px; background-color: #ffffff"
+            [isOpen]="false"
+            *ngIf="isLoggedIn"
+          >
+            <button
+              class="btn btn-link btn-block clearfix"
+              accordion-heading
+              type="button"
+            >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+              <p class="pl-10 color_primary " i18n="@@faqContent6">
+                {{ 'faq.faq4a' | translate }}
+              </p>
+            </button>
+            <div *ngIf="phone_number" class="expand-content" i18n="@@faqContent11">
+              {{ 'faq.faq4acontent' | translate:phonenum_param }} <a href="mailto:{{email}}" target="_blank">{{email}}</a>. {{ 'faq.faq4bcontent' | translate }}
+            </div>
+          </accordion-group>
+          <accordion-group
+            style="margin-bottom: 10px; background-color: #ffffff"
+            [isOpen]="false"
+          >
+            <button
+              class="btn btn-link btn-block clearfix"
+              accordion-heading
+              type="button"
+            >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+              <p class="pl-10 color_primary " i18n="@@faqContent8">
+                {{ 'faq.faq5' | translate }}
+              </p>
+            </button>
+            <div *ngIf="phone_number" class="expand-content" i18n="@@faqContent9">
+              {{ 'faq.faq5content' | translate:phonenum_param }}
+            </div>
+          </accordion-group>
+          <accordion-group
+            style="margin-bottom: 10px; background-color: #ffffff"
+            [isOpen]="false"
+            *ngIf="!isLoggedIn"
+          >
+            <button
+              class="btn btn-link btn-block clearfix"
+              accordion-heading
+              type="button"
+            >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+              <p class="pl-10 color_primary " i18n="@@faqContent10">
+                {{ 'faq.faq6' | translate }}
+              </p>
+            </button>
+            <div *ngIf="phone_number" class="expand-content" i18n="@@faqContent11">
+              {{ 'faq.faq6content1' | translate:phonenum_param }} <a href="mailto:{{email}}" target="_blank">{{email}}</a>. {{ 'faq.faq6content2' | translate }}
+            </div>
+          </accordion-group>
+          <accordion-group
+            style="margin-bottom: 10px; background-color: #ffffff"
+            [isOpen]="false"
+            *ngIf="!isLoggedIn"
+          >
+            <button
+              class="btn btn-link btn-block clearfix"
+              accordion-heading
+              type="button"
+            >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+              <p class="pl-10 color_primary " i18n="@@faqContent12">
+                {{ 'faq.faq7' | translate }}
+              </p>
+            </button>
+            <div class="expand-content" i18n="@@faqContent15">
+              {{ 'faq.faq7content1' | translate }} <a href="mailto:{{email}}" target="_blank">{{email}}</a> {{ 'faq.faq7content2' | translate }}
+            </div>
+          </accordion-group>
+          <accordion-group
+            style="margin-bottom: 10px; background-color: #ffffff"
+            [isOpen]="false"
+          >
+            <button
+              class="btn btn-link btn-block clearfix"
+              accordion-heading
+              type="button"
+            >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+              <p class="pl-10 color_primary " i18n="@@faqContent13">
+                {{ 'faq.faq8' | translate }}
+              </p>
+            </button>
+            <div class="expand-content" i18n="@@faqContent14">
+              {{ 'faq.faq8content' | translate }}
+            </div>
+          </accordion-group>
+
+          <accordion-group
+            style="margin-bottom: 10px; background-color: #ffffff"
+            [isOpen]="false"
+          >
+            <button
+              class="btn btn-link btn-block clearfix"
+              accordion-heading
+              type="button"
+            >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+              <p class="pl-10 color_primary " i18n="@@faqContent18">
+                {{ 'faq.faq9' | translate }}
+              </p>
+            </button>
+            <div class="expand-content" i18n="@@faqContent19">
+              {{ 'faq.faq9content' | translate }}
+            </div>
+          </accordion-group>
+
+
+          <ng-container *ngIf="isLoggedIn">
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent20">
+                  {{ 'faq.faq10' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent29">
+                {{ 'faq.faq10content_telemed' | translate }}
+                <!-- {{ isTelemed ? ('faq.faq10content_telemed' | translate) : ('faq.faq10content' | translate) }} -->
+              </div>
+            </accordion-group>
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent21">
+                  {{ 'faq.faq11' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent22">
+                {{ 'faq.faq11content' | translate }}
+              </div>
+            </accordion-group>
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent23">
+                  {{ 'faq.faq12' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent24">
+                {{ 'faq.faq12content' | translate }}
+              </div>
+            </accordion-group>
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent25">
+                  {{ 'faq.faq13_telemed' | translate }}
+                  <!-- {{ isTelemed ? ('faq.faq13_telemed' | translate) :('faq.faq13' | translate )}} -->
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent26">
+                {{ 'faq.faq13content_telemed' | translate }}
+                <!-- {{ isTelemed ? ('faq.faq13content_telemed' | translate) :('faq.faq13content' | translate )}} -->
+              </div>
+            </accordion-group>
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent27">
+                  {{ 'faq.faq14' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent28">
+                {{ 'faq.faq14content' | translate }}
+              </div>
+            </accordion-group>
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent30">
+                  {{ 'faq.faq15' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent31">
+                {{ 'faq.faq15content' | translate }}
+                <div class="row">
+                  <ul class="col-lg-3 faq-list">
+                    <li>{{ 'faq.faq15list1' | translate }}</li>
+                    <li>{{ 'faq.faq15list2' | translate }}</li>
+                    <li>{{ 'faq.faq15list3' | translate }}</li>
+                    <li>{{ 'faq.faq15list4' | translate }}</li>
+                    <li>{{ 'faq.faq15list5' | translate }}</li>
+                  </ul>
+                  <ul class="col-lg-3 faq-list">
+                    <li>{{ 'faq.faq15list6' | translate }}</li>
+                    <li>{{ 'faq.faq15list7' | translate }}</li>
+                    <li>{{ 'faq.faq15list8' | translate }}</li>
+                    <li>{{ 'faq.faq15list9' | translate }}</li>
+                    <li>{{ 'faq.faq15list10' | translate }}</li>
+                  </ul>
+                  <ul class="col-lg-3 faq-list">
+                    <li>{{ 'faq.faq15list11' | translate }}</li>
+                    <li>{{ 'faq.faq15list12' | translate }}</li>
+                    <li>{{ 'faq.faq15list13' | translate }}</li>
+                    <li>{{ 'faq.faq15list14' | translate }}</li>
+                    <li>{{ 'faq.faq15list15' | translate }}</li>
+                  </ul>
+                  <ul class="col-lg-3 faq-list">
+                    <li>{{ 'faq.faq15list16' | translate }}</li>
+                    <li>{{ 'faq.faq15list17' | translate }}</li>
+                    <li>{{ 'faq.faq15list18' | translate }}</li>
+                    <li>{{ 'faq.faq15list19' | translate }}</li>
+                    <li>{{ 'faq.faq15list20' | translate }}</li>
+                  </ul>
+                </div>
+              </div>
+            </accordion-group>
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent32">
+                  {{ 'faq.faq16' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent33">
+                {{ 'faq.faq16content' | translate }}              
+              </div>
+            </accordion-group>
+
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent34">
+                  {{ 'faq.faq17' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent35">
+                {{ 'faq.faq17content' | translate }}
+              </div>
+            </accordion-group>
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent36">
+                  {{ 'faq.faq18' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent37">
+                {{ 'faq.faq18content' | translate }}
+              </div>
+            </accordion-group>
+
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent38">
+                  {{ 'faq.faq19' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent39">
+                {{ 'faq.faq19content' | translate }}
+              </div>
+            </accordion-group>
+
+
+
+
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent38">
+                  {{ 'faq.faq22' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent39">
+                {{ 'faq.faq22content' | translate }}
+              </div>
+            </accordion-group>
+
+
+
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent38">
+                  {{ 'faq.faq23' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent39">
+                {{ 'faq.faq23content' | translate }}
+              </div>
+            </accordion-group>
+
+
+
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent38">
+                  {{ 'faq.faq24' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent39">
+                {{ 'faq.faq24content' | translate }}
+              </div>
+            </accordion-group>
+
+
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent38">
+                  {{ 'faq.faq25' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent39">
+                {{ 'faq.faq25content' | translate }}
+              </div>
+            </accordion-group>
+
+
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent38">
+                  {{ 'faq.faq26' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent39">
+                {{ 'faq.faq26content' | translate }}
+              </div>
+            </accordion-group>
+
+
+
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent38">
+                  {{ 'faq.faq27' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent39">
+                {{ 'faq.faq27content' | translate }}
+              </div>
+            </accordion-group>
+
+
+
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent38">
+                  {{ 'faq.faq28' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent39">
+                {{ 'faq.faq28content' | translate }}
+              </div>
+            </accordion-group>
+
+
+
+
+
+
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent40">
+                  {{ 'faq.faq20' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent41">
+                {{ 'faq.faq20content' | translate }}
+                <ul class="faq-list">
+                  <li>{{ 'faq.faq20list1' | translate }}</li>
+                  <li>{{ 'faq.faq20list2' | translate }}</li>
+                  <li>{{ 'faq.faq20list3' | translate }}</li>
+                  <li>{{ 'faq.faq20list4' | translate }}</li>
+                </ul>
+              </div>
+            </accordion-group>
+
+            <accordion-group
+            style="margin-bottom: 10px; background-color: #ffffff;"
+            [isOpen]="false"
+          >
+            <button
+              class="btn btn-link btn-block clearfix"
+              accordion-heading
+              type="button"
+            >
+            <span class="pull-left float-start plus"
+              ><div class="plus-minus-symbol bg_color_primary">+</div></span
+            >
+            <span class="pull-left float-start minus"
+              ><div class="plus-minus-symbol bg_color_primary">-</div></span
+            >
+              <p class="pl-10 color_primary" i18n="@@faqContent40">
+                {{ 'faq.faq21' | translate }}
+              </p>
+            </button>
+            <div class="expand-content" i18n="@@faqContent41">
+              {{ 'faq.faq21content' | translate }}            
+            </div>
+          </accordion-group>
+          </ng-container>
+
+
+          
+        </accordion>
+
+          <accordion  [isAnimated]="true" [closeOthers]="true" *ngIf="isLoggedIn && (telemed_val_ad == 'true')">
+            <accordion-group
+            style="margin-bottom: 10px; background-color: #ffffff"
+            [isOpen]="false"
+          >
+            <button
+              class="btn btn-link btn-block clearfix"
+              accordion-heading
+              type="button"
+            >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+              <p class="pl-10 color_primary " i18n="@@faqContent12">
+                {{ 'faq.faq7' | translate }}
+              </p>
+            </button>
+            <div class="expand-content" i18n="@@faqContent15">
+              {{ 'faq.faq7content1' | translate }} <a href="mailto:{{email}}" target="_blank">{{email}}</a> {{ 'faq.faq7content2' | translate }}
+            </div>
+          </accordion-group>
+          <accordion-group
+            style="margin-bottom: 10px; background-color: #ffffff"
+            [isOpen]="false"
+          >
+            <button
+              class="btn btn-link btn-block clearfix"
+              accordion-heading
+              type="button"
+            >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+              <p class="pl-10 color_primary " i18n="@@faqContent13">
+                {{ 'faq.faq8' | translate }}
+              </p>
+            </button>
+            <div class="expand-content" i18n="@@faqContent14">
+              {{ 'faq.faq8content' | translate }}
+            </div>
+          </accordion-group>
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent20">
+                  {{ 'faq.faq10' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent29">
+                <!-- {{ 'faq.faq10content' | translate }} -->
+                {{ 'faq.faq10content_telemed' | translate }}
+              </div>
+            </accordion-group>
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent21">
+                  {{ 'faq.faq11' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent22">
+                {{ 'faq.faq11content' | translate }}
+              </div>
+            </accordion-group>
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent23">
+                  {{ 'faq.faq12' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent24">
+                {{ 'faq.faq12content' | translate }}
+              </div>
+            </accordion-group>
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent25">
+                  <!-- {{ 'faq.faq13' | translate }} -->
+                  {{  'faq.faq13_telemed' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent26">
+                <!-- {{ 'faq.faq13content' | translate }} -->
+                {{ 'faq.faq13content_telemed' | translate}}
+              </div>
+            </accordion-group>
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent27">
+                  {{ 'faq.faq14' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent28">
+                {{ 'faq.faq14content' | translate }}
+              </div>
+            </accordion-group>
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent30">
+                  {{ 'faq.faq15' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent31">
+                {{ 'faq.faq15content' | translate }}
+                <div class="row">
+                  <ul class="col-lg-3 faq-list">
+                    <li>{{ 'faq.faq15list1' | translate }}</li>
+                    <li>{{ 'faq.faq15list2' | translate }}</li>
+                    <li>{{ 'faq.faq15list3' | translate }}</li>
+                    <li>{{ 'faq.faq15list4' | translate }}</li>
+                    <li>{{ 'faq.faq15list5' | translate }}</li>
+                  </ul>
+                  <ul class="col-lg-3 faq-list">
+                    <li>{{ 'faq.faq15list6' | translate }}</li>
+                    <li>{{ 'faq.faq15list7' | translate }}</li>
+                    <li>{{ 'faq.faq15list8' | translate }}</li>
+                    <li>{{ 'faq.faq15list9' | translate }}</li>
+                    <li>{{ 'faq.faq15list10' | translate }}</li>
+                  </ul>
+                  <ul class="col-lg-3 faq-list">
+                    <li>{{ 'faq.faq15list11' | translate }}</li>
+                    <li>{{ 'faq.faq15list12' | translate }}</li>
+                    <li>{{ 'faq.faq15list13' | translate }}</li>
+                    <li>{{ 'faq.faq15list14' | translate }}</li>
+                    <li>{{ 'faq.faq15list15' | translate }}</li>
+                  </ul>
+                  <ul class="col-lg-3 faq-list">
+                    <li>{{ 'faq.faq15list16' | translate }}</li>
+                    <li>{{ 'faq.faq15list17' | translate }}</li>
+                    <li>{{ 'faq.faq15list18' | translate }}</li>
+                    <li>{{ 'faq.faq15list19' | translate }}</li>
+                  </ul>
+                </div>
+              </div>
+            </accordion-group>
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent32">
+                  {{ 'faq.faq16' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent33">
+                {{ 'faq.faq16content' | translate }}              
+              </div>
+            </accordion-group>
+
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent34">
+                  {{ 'faq.faq17' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent35">
+                {{ 'faq.faq17content' | translate }}
+              </div>
+            </accordion-group>
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent36">
+                  {{ 'faq.faq18' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent37">
+                {{ 'faq.faq18content' | translate }}
+              </div>
+            </accordion-group>
+
+            <accordion-group
+              style="margin-bottom: 10px; background-color: #ffffff;"
+              [isOpen]="false"
+            >
+              <button
+                class="btn btn-link btn-block clearfix"
+                accordion-heading
+                type="button"
+              >
+              <span class="pull-left float-start plus"
+                ><div class="plus-minus-symbol bg_color_primary">+</div></span
+              >
+              <span class="pull-left float-start minus"
+                ><div class="plus-minus-symbol bg_color_primary">-</div></span
+              >
+                <p class="pl-10 color_primary" i18n="@@faqContent38">
+                  {{ 'faq.faq19' | translate }}
+                </p>
+              </button>
+              <div class="expand-content" i18n="@@faqContent39">
+                {{ 'faq.faq19content' | translate }}
+              </div>
+            </accordion-group>
+
+        </accordion>
+        <!-- </ng-template> -->
+
+        
+        
+      </div>
+    </div>
+  </div>
+</div>

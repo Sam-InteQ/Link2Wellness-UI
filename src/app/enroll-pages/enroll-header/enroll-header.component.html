@@ -1,0 +1,13 @@
+<header>
+    <div class="container">
+        <nav style="padding: 0px !important;z-index: 1000;" class="custom-nav-bar primary-nav-bar navbar navbar-expand-lg pt-0">
+            <a class="navbar-brand mainLogo" [ngClass]="{'display-client': clientName}" (click)="goToHome()">
+              <img class="align-left primary_logo" alt="Simply Mine Logo" src="{{primaryLogoPath}}" />
+              <ng-container *ngIf="commonService.getSelectedClient() != 'default'">
+                <span>&nbsp;&nbsp;by&nbsp;</span>
+               <img class="secondary_logo" />
+              </ng-container>
+            </a>
+        </nav>
+    </div>
+  </header>

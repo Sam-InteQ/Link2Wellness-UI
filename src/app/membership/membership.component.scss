@@ -1,0 +1,65 @@
+.member-info {
+    margin-top: 20px;
+    label {
+        font-size: 14px;
+        font-family: "GothamBook";
+        font-weight: bold;
+        color: #3b3b3b;
+    }
+    .saved-data {
+        font-size: 14px;
+        font-family: "GothamBook";
+        color: #3b3b3b;
+    }
+}
+.close{
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+    text-shadow: 0 1px 0 #fff;
+}
+.personal-info {
+    h5 {
+        margin-bottom: 20px;
+    }
+    .form-group {
+        margin-bottom: 6px;
+    }
+    label, .saved-data {
+        font-size: 14px;
+        font-family: "GothamBook";
+        color: #3b3b3b;
+    }
+}
+.action-btns {
+    .btn {
+        display: block;
+        min-width: 320px;
+        width: 320px;
+        text-align: center;
+        inline-size: fit-content;
+        margin: 15px 0 0;
+        & + .btn {
+            margin: 15px 0 0;
+        }
+    }
+}
+// @media only screen and (max-width: 767px) {
+//     .action-btns {
+//         .btn {
+//             margin: 15px auto 0;
+//         }
+//     }
+// }
+@media only screen and (max-width: 480px) {
+    .action-btns {
+        .btn {
+            min-width: 270px;
+        }
+    }
+    .saved-data{
+        font-size: 12px !important;
+    }
+}

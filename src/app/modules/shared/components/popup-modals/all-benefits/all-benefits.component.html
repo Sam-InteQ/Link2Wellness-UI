@@ -1,0 +1,15 @@
+<div>
+    <div class="empty-space"></div>
+    <div
+      class="innerpage-wrap container"
+      style="padding-top: 30px; padding-bottom: 30px"
+    >
+      <div class="page-text">
+        <div *ngFor="let benefit of benefits;">
+            <h4>{{benefit.title}}</h4>
+            <p>{{benefit.content}}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  

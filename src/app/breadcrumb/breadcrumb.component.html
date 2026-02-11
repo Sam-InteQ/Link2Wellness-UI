@@ -1,0 +1,11 @@
+<div class="breadcrumb-wrap bg-color">
+    <div class="container">
+        <ul id="brudCrum">
+            <li *ngFor="let link of links;let i = index">
+                <a *ngIf="i != (links.length - 1)" [routerLink]="link.url">{{link.name}}</a>
+                <ng-container *ngIf="i != (links.length - 1)"> /&nbsp;</ng-container>
+                <a *ngIf="i == (links.length - 1)">{{link.name}}</a>
+            </li>
+        </ul>
+    </div>
+</div>

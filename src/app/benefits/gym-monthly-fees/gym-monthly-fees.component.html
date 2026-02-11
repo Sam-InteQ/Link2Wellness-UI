@@ -1,0 +1,124 @@
+<div>
+    <div style="overflow: hidden;">
+      <img *ngIf="!isSpanish" class="image-bg full-width" src="../../assets/common/images/Benefits_BannerGymHealthClub.png" />
+      <img *ngIf="isSpanish" class="image-bg full-width" src="../../assets/common/images/spanish_Monthly Gym_or_Health_banner.png" />
+    </div>
+    <div class="loading-icon" *ngIf="show_loading"></div>
+    <div class="innerpage-wrap container benefit-page" style="padding-top: 30px;">
+      <!-- <app-breadcrumb [links]="links"></app-breadcrumb> -->
+      <h3 class="page-head color_primary">{{ 'monthly_gym.title' | translate }}</h3>
+      <div class="page-text">
+        <p class="title color_primary">
+          {{ 'monthly_gym.desc' | translate }}
+        </p>
+        <p class="error-msg-wrap text-danger" *ngIf="show_error_msg">{{error_msg}}</p>
+        <p class="content">
+          {{ 'monthly_gym.content1' | translate }}
+        </p>
+      </div>
+      <div class="page-text">
+        <p class="title color_primary">
+          {{ 'monthly_gym.how_save' | translate }}
+        </p>
+        <p class="content">
+          {{ 'monthly_gym.save_desc' | translate }}
+        </p>
+        <ul class="content_list">
+          <li><p [innerHTML]="'monthly_gym.save_content' | translate" class="content">
+          </p></li>
+        </ul>
+        <!-- <ng-template #spanish>
+
+          <div class="page-text">
+            <p class="title color_primary">
+              {{ 'monthly_gym.redeem' | translate }}
+            </p>
+            <p [innerHTML]="'monthly_gym.redeem_content' | translate" class="content">
+            </p>
+          </div>
+          <div class="page-text">
+            <div>
+              <button (click)="save()" class="btn btn-dark save-btn button_color">{{ 'monthly_gym.download_btn' | translate }}</button>
+            </div>
+          </div>
+
+        </ng-template> -->
+
+        <div class="submit-div" >
+          <p [innerHTML]="'monthly_gym.submit_online_note' | translate" class="content text-left"></p>
+          <div class="page-text">
+            <div class="btn-container pt-25">
+              <button  [routerLink]="['rebateform']" class="btn btn-dark save-btn button_color btn-blue">{{ 'monthly_gym.submit_btn' | translate }}</button>
+            </div>
+          </div>
+          <p *ngIf="!isSpanish" class="mt-24"><b>OR</b></p>
+          <p *ngIf="isSpanish" class="mt-24"><b>O</b></p>
+          <p [innerHTML]="'monthly_gym.download_online_note' | translate" class="content"></p>
+          <div class="page-text">
+            <div class="btn-container pt-25">
+              <button (click)="save()" class="btn btn-dark save-btn button_color btn-blue">{{ 'monthly_gym.download_btn' | translate }}</button>
+            </div>
+          </div>
+
+
+
+          <div class="">
+            <div class=" link-arrow-wrap pt-5">
+                <div class="arrow">
+                    <img src="assets/common/images/pointer.jpg" />
+                </div>
+                <div class="col pt-2" style="padding-right: 0px;padding-left: 15px;">
+                <p class="sub-heading mb-0" i18n="@@ben_travel_reb_mail_head">
+                    {{ 'monthly_gym.emailto' | translate }}
+                </p>
+                <span class="sub-title-content" i18n="@@ben_travel_reb_mail">
+                    <a class="email-link" href="mailto:CustomerService@Link2Wellness.com?subject=Health Club Initiation Fees Redemption" target="_blank">CustomerService&#64;Link2Wellness.com</a> 
+                </span>
+                </div>
+            </div>
+          </div>
+        
+          <div class="">
+            <div class=" link-arrow-wrap pt-5">
+                <div class="arrow ">
+                    <img src="assets/common/images/pointer.jpg" />
+                </div>
+                <div class="col pt-2" style="padding-right: 0px;padding-left: 15px;">
+                <p class="sub-heading mb-0" i18n="@@ben_travel_reb_mail_head">
+                    {{ 'monthly_gym.mailto' | translate }}
+                </p>
+                <span class="sub-title-content" i18n="@@ben_travel_reb_mail">
+                    {{ 'monthly_gym.address_1' | translate }} <br />
+                    {{ 'monthly_gym.pobox' | translate }} <br/>
+                    {{ 'monthly_gym.city&state' | translate }} {{ 'monthly_gym.zip' | translate }}  
+                </span>
+                </div>
+            </div>
+  
+          </div>
+        </div>
+
+
+        <!-- <p [innerHTML]="'monthly_gym.save_content' | translate" class="content">
+        </p> -->
+      </div>
+      <!-- <div class="page-text">
+        <p class="title color_primary">
+          {{ 'monthly_gym.redeem' | translate }}
+        </p>
+        <p [innerHTML]="'monthly_gym.redeem_content' | translate" class="content">
+        </p>
+      </div>
+      <div class="page-text">
+        <div>
+          <button (click)="save()" class="btn btn-dark save-btn button_color">{{ 'monthly_gym.download_btn' | translate }}</button>
+        </div>
+      </div> -->
+      <div class="page-text note-div">
+        <p class="terms-offer-title">{{ 'monthly_gym.offer_terms' | translate }}</p>
+        <p [innerHTML]="'monthly_gym.note' | translate" class="note">
+        </p>
+      </div>
+    </div>
+  </div>
+  

@@ -1,0 +1,50 @@
+
+<div class="loading-icon" *ngIf="show_loading"></div>
+   <div *ngIf="!is_sso && !is_logged_in">
+    <app-breadcrumb [links]="links"></app-breadcrumb>
+    <div class="innerpage-wrap">
+    <div class="container login-wrap">
+        <div class="loading-icon" *ngIf="show_loading"></div>
+        <div class="row container ">
+            <p class="page-head color_primary" i18n="@@login_head">{{ 'login.title' | translate }}</p>
+        </div>
+        <div class="row  mb-100">
+            <div class="col-lg-6 left-img-wrap">
+                <img src="assets/common/images/work1.jpg" i18n-title="@@login_title"  i18n-title="@@login_title" alt="LOG IN" title="LOG IN">
+            </div>
+            <div class="col-lg-6 d-flex align-items-center">
+                <div class="w-100">
+                    <form class="" #loginForm="ngForm" >
+                        <p class="success-msg-wrap center-align" *ngIf="success_msg">{{success_msg}}</p>
+                        <p class="error-msg-wrap text-danger" *ngIf="show_error_msg">{{error_msg}}</p>
+                        <div class="form-group">
+                            <input type="email" placeholder="{{ 'login.placeholderEmail' | translate }}" class="form-control" id="email" name="email" #email="ngModel"  [(ngModel)]="login_data.email" (blur)="show_email_error = true" pattern="^[_a-zA-Z0-9!#\$%&/'\*\+/=\?\^_`\{\|}~-]+(\.[_a-zA-Z0-9!#\$%&'\*\+/=\?\^_`\{\|}~-]+)*@[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+)*(\.[a-zA-Z]{2,4})$" required>
+                            <div *ngIf="(form_submitted || email.dirty || email.touched)">
+                                <small i18n="@@req_field_error" class="form-text text-danger" *ngIf="email.errors?.required">{{ 'login.reqField' | translate }}</small>
+                                <small i18n="@@email_field_error" class="form-text text-danger" *ngIf="show_email_error && email.errors?.pattern">{{ 'login.validEmail' | translate }}</small>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <input type="password" placeholder="{{ 'login.placeholderPswd' | translate }}" class="form-control" id="pwd" name="password" #password="ngModel" [(ngModel)]="login_data.password" required>
+                            <div *ngIf="(form_submitted || password.dirty || password.touched)">
+                                <small i18n="@@req_field_error" class="form-text text-danger" *ngIf="password.errors?.required">{{ 'login.reqField' | translate }}</small>
+                            </div>
+                        </div>
+                        <div class="user-btn-wrap">
+                            <button class="btn btn-primary user-btn sign-in-btn fill button_color" (click)="login(loginForm)" i18n="@@login_btn">
+                                {{ 'login.title' | translate }}
+                            </button>
+                        </div>
+                        <p class="forgot-pw-link links"><a  i18n="@@login_forgot_pw_link" routerLink="/forgot_password">{{ 'login.forgetPswd' | translate }}</a></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<div *ngIf="is_sso">
+    <div style="height: 100vh;"></div>
+    <div class="loading-icon" *ngIf="show_loading"></div>
+</div>

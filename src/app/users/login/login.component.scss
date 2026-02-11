@@ -1,0 +1,31 @@
+.user-form {
+    min-height: 438px;
+}
+.custom-control-label {
+    font-family: 'GothamBook';
+    padding-top: 3px;
+    font-size: 13px;
+    &:after, &:before {
+        width: 13px;
+        height: 13px;
+    }
+}
+.forgot-pw-link {
+    font-size: 15px;
+    margin-top: 10px;
+    a {
+        color: #a3a3a3;
+        text-decoration: underline;
+        font-family: 'GothamBook';
+    }
+    a:hover{
+        text-decoration: underline !important;
+    }
+}
+
+@media (min-width:320px) and (max-width: 991px) {
+  .left-img-wrap {
+    padding-bottom: 1rem;
+  }
+}
+

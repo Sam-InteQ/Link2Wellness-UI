@@ -1,0 +1,68 @@
+.title {
+    font-family: "GothamMedium";
+    font-size: 18px;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-stretch: normal;
+    font-style: normal;
+    line-height: 1.88;
+    letter-spacing: normal;
+    text-align: left;
+    color: #333333;
+    margin: 30px 0 10px;
+    }
+    .content {
+      font-family: "GothamBook";
+    font-size: 15px;
+    font-weight: normal;
+    text-align: left;
+    color: #3b3b3b;
+    }
+    .note {
+      font-family: 'GothamMedium' !important;
+      font-size: 10px !important;
+      font-weight: 500 !important;
+      text-align: left !important;
+      color: #3b3b3b !important;
+      b {
+        color: #3b3b3b;
+      }
+      a, a:hover {
+        text-decoration: none;
+      }
+    }    
+    .save-btn {
+      padding: 10px 30px 10px 30px;
+    }
+    .note-div {
+      margin: 40px 0px 0px 0px;
+      border-top: 1px solid #1a1a1a;
+    }
+    .btn, .btn:focus, .btn:not(:disabled):active, .btn:not(:disabled):active:focus {
+      text-transform: uppercase;
+      font-size: 15px;
+      padding: 14px 32px !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0px !important;
+      outline: none !important;
+      & + .btn {
+        margin-left: 30px;
+      }
+      }
+
+      .submit-div{
+        width: 85%;
+        p{
+          text-align: center;
+        }
+        .btn-container{
+          text-align: center;
+        }
+        // .btn-blue{
+        //   background-color: #009ada !important;
+        // }
+        .link-arrow-wrap{
+          display: flex;
+        }
+      }

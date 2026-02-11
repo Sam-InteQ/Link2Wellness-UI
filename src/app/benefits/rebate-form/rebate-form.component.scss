@@ -1,0 +1,144 @@
+.container {
+    .memeber {
+      display: flex;
+      gap: 10px;
+    }
+    .page-head {
+      color: #82c341;
+      font-family: "GothamMedium";
+      margin-bottom: 22px;
+      font-size: 30px;
+    
+      text-transform: uppercase;
+    }
+    padding: 0px 4rem;
+    .row {
+      gap: 2rem;
+    }
+    .head {
+      padding: 2rem 0;
+    }
+    .desc {
+      color: #0000009a;
+       a{
+          text-decoration: underline;
+       cursor: pointer;
+       }
+      
+    }
+    .page-sub-head {
+      color: #82c341;
+    }
+  
+    .label-text {
+      font-weight: bold;
+      color: #161616;
+      margin-bottom: 5px;
+    }
+  
+    .data-text {
+      font-weight: normal;
+      color: #0000009a;
+      margin-bottom: 15px;
+    }
+  
+    .form-group {
+    }
+    form {
+      .attachment-list{
+        ul{
+          li{
+            padding: 12px;
+          }
+        }
+      }
+      .row {
+        display: flex;
+        margin-bottom: 2rem;
+      }
+      .box {
+        overflow-y: scroll;
+        height: 300px;
+        border: 1px solid #ced4da;
+        padding: 1rem;
+        .terms {
+          p {
+            text-align: justify;
+  
+            font-size: 15px;
+          }
+        }
+  
+        .Offer-head,
+        .page-head {
+          text-align: center;
+          font-family: "GothamMedium";
+          color: #0069aa;
+          text-transform: uppercase;
+          margin: 10px;
+          h3,
+          p {
+            color: #0069aa;
+          }
+        }
+      }
+      .file-input {
+          input{
+              width: 140px;
+              color: transparent;
+              overflow: hidden;
+  
+          }
+        /* file upload button */
+       .attach {
+          border-radius: 4px;
+          padding: 6px 16px;
+          cursor: pointer;
+          color: black;
+          background-color: white;
+          border: 1px solid rgba(0, 0, 0, 0.16);
+          box-shadow: 0px 1px 0px rgba(0, 0, 0, 0.05);
+          transition: background-color 200ms;
+        }
+  
+        // /* file upload button hover state */
+        // input[type="file"]::file-selector-button:hover {
+        //   background-color: #f3f4f6;
+        // }
+  
+        // /* file upload button active state */
+        // input[type="file"]::file-selector-button:active {
+        //   background-color: #e5e7eb;
+        // }
+      }
+    }
+    .submit {
+      margin: auto;
+      // button {
+      //  background-color: #009ada;
+      //   color: white;
+      // }
+    }
+  }
+  .p-container{
+      display: flex;
+      align-items: center;
+      margin: 12px 0;
+      padding: 10px;
+      background: #f7f7f7;
+      border-radius: 5px;
+      justify-content: space-around;
+      p{
+          margin: 0; 
+          width: 250px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+      }
+      svg{
+          width: 6%;
+          cursor: pointer;
+          height: max-content;
+      }
+    
+  }

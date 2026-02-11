@@ -1,0 +1,147 @@
+<div class="tab-content-wrap">
+  <p class="success-msg-wrap center-align" *ngIf="success_msg">
+    {{ success_msg }}
+  </p>
+  <p class="error-msg-wrap text-danger" *ngIf="show_error_msg">
+    {{ error_msg }}
+  </p>
+  <div class="loading-icon" *ngIf="show_loading"></div>
+  <div class="row">
+    <div class="col-md-12 col-lg-12">
+      <div class="pw-update-form">
+        <form class="" #passwordUpdate="ngForm">
+          <div class="row form-group">
+            <div class="col-lg-5">{{ 'changePassword.currPswd' | translate }}</div>
+            <div class="col-lg-7">
+              <input
+                type="password"
+                i18n-placeholder="@@curr_pw_placeholder"
+                placeholder="{{ 'changePassword.currph' | translate }}"
+                class="form-control"
+                id="curr_pw"
+                name="curr_pw"
+                #curr_pw="ngModel"
+                [(ngModel)]="pw_data.curr_pw"
+                (change)="pw_data.curr_pw = pw_data.curr_pw.trim()"
+                required
+              />
+              <div *ngIf="form_submitted || curr_pw.dirty || curr_pw.touched">
+                <small
+                  i18n="@@req_field_error"
+                  class="form-text text-danger"
+                  *ngIf="curr_pw.errors?.required"
+                  >{{ 'changePassword.reqField' | translate }}</small
+                >
+              </div>
+            </div>
+          </div>
+          <div class="row form-group">
+            <div class="col-lg-5">{{ 'changePassword.newPswd' | translate }}</div>
+            <div class="col-lg-7">
+              <input
+                type="password"
+                i18n-placeholder="@@new_pw_placeholder"
+                placeholder="{{ 'changePassword.newph' | translate }}"
+                class="form-control"
+                id="new_pw"
+                name="new_pw"
+                #new_pw="ngModel"
+                [(ngModel)]="pw_data.new_pw"
+                (ngModelChange)="setSpaceError(pw_data.new_pw, 'new_pw')"
+                required
+                (blur)="show_pw_error = true"
+                pattern=""
+              />
+              <div *ngIf="form_submitted || new_pw.dirty || new_pw.touched">
+                <small
+                  i18n="@@req_field_error"
+                  class="form-text text-danger"
+                  *ngIf="new_pw.errors?.required"
+                  >{{ 'changePassword.reqField' | translate }}</small
+                >
+              </div>
+              <div
+              *ngIf="
+                form_submitted || new_pw.dirty || new_pw.touched
+              "
+            >
+              <small class="form-text text-danger"
+                *ngIf="
+                  !new_pw.errors?.required && !new_pw.value.trim()
+                "
+                >{{ 'changePassword.newalid' | translate }}</small
+              >
+            </div>
+            </div>
+          </div>
+          <div class="row form-group">
+            <div class="col-lg-5">{{ 'changePassword.re_new' | translate }}</div>
+            <div class="col-lg-7">
+              <input
+                type="password"
+                placeholder="{{ 'changePassword.re_newph' | translate }}"
+                appBlockCopyPaste
+                i18n-placeholder="@@conf_new_pw_placeholder"
+                class="form-control"
+                id="conf_new_pw"
+                name="conf_new_pw"
+                #conf_new_pw="ngModel"
+                [(ngModel)]="pw_data.conf_new_pw"
+                required
+                (ngModelChange)="
+                  setSpaceError(pw_data.conf_new_pw, 'conf_new_pw')
+                "
+                (blur)="show_pw_error = true"
+                pattern="{{ new_pw.value }}"
+              />
+              <div
+                *ngIf="
+                  form_submitted || conf_new_pw.dirty || conf_new_pw.touched
+                "
+              >
+                <small
+                  i18n="@@req_field_error"
+                  class="form-text text-danger"
+                  *ngIf="conf_new_pw.errors?.required"
+                  >{{ 'changePassword.reqField' | translate }}</small
+                >
+                <small
+                  i18n="@@pw_match_error"
+                  class="form-text text-danger"
+                  *ngIf="
+                    !new_pw.errors?.required &&
+                    !conf_new_pw.errors?.required &&
+                    show_pw_error &&
+                    new_pw.value != conf_new_pw.value
+                  "
+                  >{{ 'changePassword.pswdMatch' | translate }}</small
+                >
+              </div>
+              <div
+                *ngIf="
+                  form_submitted || conf_new_pw.dirty || conf_new_pw.touched
+                "
+              >
+                <small class="form-text text-danger"
+                  *ngIf="
+                    !conf_new_pw.errors?.required && !conf_new_pw.value.trim()
+                  "
+                  >{{ 'changePassword.confirmValid' | translate }}</small
+                >
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="user-btn-wrap right-align">
+    <button
+      i18n="@@change_pw_btn"
+      class="btn btn-primary edit-btn button_color"
+      (click)="changePw(passwordUpdate)"
+    >
+    {{ 'changePassword.changeBtn' | translate }}
+    </button>
+  </div>
+</div>

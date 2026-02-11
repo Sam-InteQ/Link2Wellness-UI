@@ -1,0 +1,115 @@
+<div>
+    <div style="overflow: hidden;">
+      <img *ngIf="!isSpanish" class="image-bg full-width" src="../../assets/common/images/Benefits_BannerTelemedicine.png" />
+      <img *ngIf="isSpanish" class="image-bg full-width" src="../../assets/common/images/spanish_Benefits_BannerTelemedicine.png" />
+    </div>
+    <div class="loading-icon" *ngIf="show_loading"></div>
+    <div class="innerpage-wrap container benefit-page" style="padding-top: 30px;">
+      <!-- <app-breadcrumb [links]="links"></app-breadcrumb> -->
+      <h3 class="page-head color_primary">{{ 'telemedicine.title' | translate }}</h3>
+      <div class="page-text">
+        <p class="error-msg-wrap text-danger" *ngIf="show_error_msg">{{error_msg}}</p>
+        <p class="content">
+          {{ 'telemedicine.desc' | translate }}        
+        </p>
+        <ul class="telemedicine-list">
+            <li>{{ 'telemedicine.telemedicine_list1' | translate }}</li>
+            <li>{{ 'telemedicine.telemedicine_list2' | translate }}</li>
+            <li>{{ 'telemedicine.telemedicine_list3' | translate }}</li>
+            <li>{{ 'telemedicine.telemedicine_list4' | translate }}</li>
+            <li>{{ 'telemedicine.telemedicine_list5' | translate }}</li>
+            <li>{{ 'telemedicine.telemedicine_list6' | translate }}</li>
+        </ul>
+      </div>
+      <div class="row">
+        <div class="col-lg-6">
+          <div class="page-text">
+            <p [innerHTML]="'telemedicine.step1' | translate" class="title color_primary">
+            </p>
+          </div>
+          <div class="page-text">
+            <p class="content mt-10">
+              {{ 'telemedicine.step1_desc' | translate }}
+            </p>
+          </div>
+          <div class="page-text">
+            <div>
+                <a href="https://patient.mdlive.com/register?id=565#/step-1" target="_blank" class="btn btn-dark save-btn button_color pdf-link">{{ 'telemedicine.activate_btn' | translate }}</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 px-0">
+          <div class="page-text">
+            <p [innerHTML]="'telemedicine.step2' | translate" class="title color_primary">
+            </p>
+          </div>
+          <div class="page-text">
+            <p class="content mt-10">
+              {{ 'telemedicine.step2_desc' | translate }}
+            </p>
+          </div>
+          <div class="page-text">
+            <div>
+              <a href="https://members.mdlive.com/ah1/member_login" target="_blank" class="btn btn-dark save-btn button_color pdf-link">{{ 'telemedicine.access_btn' | translate }}</a>
+            </div>
+          </div>
+          <div class="page-text">
+            <p class="color-red content mt-20 text-align-center mb-10">
+                <strong>{{ 'telemedicine.red_content1' | translate }}</strong>
+            </p>
+            <p class="color-red content mt-10 text-align-center">
+                <strong>{{ 'telemedicine.red_content2' | translate }}</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-lg-6">
+            <div class="page-text">
+                <p class="title color_primary">
+                  {{ 'telemedicine.why_tele' | translate }}
+                </p>
+                <p class="content">
+                  {{ 'telemedicine.why_tele_desc1' | translate }}                
+                </p>
+                <p class="content">
+                  {{ 'telemedicine.why_tele_desc2' | translate }}                
+                </p>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="page-text">
+                <p class="title color_primary">
+                  {{ 'telemedicine.types' | translate }}                
+                </p>
+                <p class="content">
+                  {{ 'telemedicine.types_desc' | translate }}                
+                </p>
+                <div class="row">
+                    <div class="col-lg-4">
+                        <p [innerHTML]="'telemedicine.types_list1' | translate" class="content">
+                        </p>
+                    </div>
+                    <div class="col-lg-4 pr-0">
+                        <p [innerHTML]="'telemedicine.types_list2' | translate" class="content">
+                        </p>
+                    </div>
+                    <div class="col-lg-4 pr-0">
+                        <p [innerHTML]="'telemedicine.types_list3' | translate" class="content">
+                        </p>
+                    </div>
+                </div>
+              </div>
+        </div>
+      </div>
+      
+      <div class="page-text note-div">
+        <p class="terms-offer-title">{{ 'telemedicine.benefit_title' | translate }}</p>
+        <p class="terms-offer-title color-red">{{ 'telemedicine.benefit_red' | translate }}</p>
+        <p [innerHTML]="'telemedicine.terms' | translate" class="note"></p>
+        <p [innerHTML]="'telemedicine.mdlive' | translate" class="note"></p>
+        <p [innerHTML]="'telemedicine.disclaimer' | translate" class="note"></p>
+      </div>
+    </div>
+  </div>
+  

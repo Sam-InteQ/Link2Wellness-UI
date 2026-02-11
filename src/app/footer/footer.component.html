@@ -1,0 +1,17 @@
+<footer>
+    <div class="main-footer bg_color_secondary">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-6 text-align-center-resp">
+                    <!-- <a class="footer-text color_white" style="text-transform: uppercase;">©{{year}} Link2Wellness<ng-container *ngIf="(isLoggedIn) || isCombinedMemberCardPage()">/COMBINED INSURANCE</ng-container>. {{ 'footer.reserved' | translate }}</a> -->
+                    <a class="footer-text color_white" style="text-transform: uppercase;">©{{year}} Link2Wellness. {{ 'footer.reserved' | translate }}</a>
+                </div>
+                <div class="col-sm-6 text-align-center-resp text-right">
+                    <a target="{{(isEnroll) ? '_blank' : '_self'}}" class="footer-text color_white" i18n="@@footer_content2" routerLink="/terms">{{ 'footer.terms' | translate }}</a>
+                    <span class="footer-text color_white footer-link-sep"></span>
+                    <a target="{{(isEnroll) ? '_blank' : '_self'}}" class="footer-text color_white" i18n="@@footer_content3" routerLink="/privacy">{{ 'footer.privacy' | translate }}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>

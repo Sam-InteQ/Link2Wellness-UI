@@ -1,0 +1,522 @@
+<div class="enroll-container">
+    <p class="error-msg-wrap text-danger" *ngIf="show_error_msg">
+      {{ error_msg }}
+    </p>
+    <div class="loading-icon" *ngIf="showLoader"></div>
+    <div class="container-fluid enroll-wrap enroll-background-image">
+      <div class="enroll-box">
+      <form class="user-form" [formGroup]="enrollForm" novalidate>
+        <div class="enroll-form">
+          <div class="login-right-bg user-right-bg boder-top-form">
+            <div class="login-box user-form">
+              <h2>Enroll</h2>
+              <div class="form-group">
+                <label>Name*</label>
+                <div class="row">
+                  <div class="col-md-6">
+                    <input
+                      type="text"
+                      placeholder="First Name*"
+                      formControlName="firstName"
+                      class="form-control"
+                      [ngClass]="{
+                        'is-invalid': form_submitted && f.firstName.errors
+                      }"
+                    />
+                    <div
+                      *ngIf="form_submitted && f.firstName.errors"
+                      class="invalid-feedback"
+                    >
+                      <div
+                        *ngIf="
+                          f.firstName.errors.required ||
+                          f.firstName.errors.customRequired
+                        "
+                      >
+                        First Name is required
+                      </div>
+                      <div *ngIf="f.firstName.errors.maxlength">
+                        First Name cannot exceed 40 characters
+                      </div>
+                      <div *ngIf="!f.firstName.errors.maxlength && f.firstName.errors.pattern">
+                        First Name cannot accept numbers and special characters
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <input
+                      type="text"
+                      placeholder="Last Name*"
+                      class="form-control"
+                      formControlName="lastName"
+                      [ngClass]="{
+                        'is-invalid': form_submitted && f.lastName.errors
+                      }"
+                    />
+                    <div
+                      *ngIf="form_submitted && f.lastName.errors"
+                      class="invalid-feedback"
+                    >
+                      <div
+                        *ngIf="
+                          f.lastName.errors.required ||
+                          f.lastName.errors.customRequired
+                        "
+                      >
+                        Last Name is required
+                      </div>
+                      <div *ngIf="f.lastName.errors.maxlength">
+                        Last Name cannot exceed 40 characters
+                      </div>
+                      <div *ngIf="!f.lastName.errors.maxlength && f.lastName.errors.pattern">
+                        Last Name cannot accept numbers and special characters
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Address*</label>
+                <div class="row">
+                  <div class="col-md-6">
+                    <input
+                      type="text"
+                      class="form-control"
+                      placeholder="Address*"
+                      formControlName="address"
+                      [ngClass]="{
+                        'is-invalid': form_submitted && f.address.errors
+                      }"
+                    />
+                    <div
+                      *ngIf="form_submitted && f.address.errors"
+                      class="invalid-feedback"
+                    >
+                      <div
+                        *ngIf="
+                          f.address.errors.required ||
+                          f.address.errors.customRequired
+                        "
+                      >
+                        Address is required
+                      </div>
+                      <div *ngIf="f.address.errors.maxlength">
+                        Address cannot exceed 40 characters
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <input
+                      type="text"
+                      placeholder="City*"
+                      class="form-control"
+                      formControlName="city"
+                      [ngClass]="{
+                        'is-invalid': form_submitted && f.city.errors
+                      }"
+                    />
+                    <div
+                      *ngIf="form_submitted && f.city.errors"
+                      class="invalid-feedback"
+                    >
+                      <div
+                        *ngIf="
+                          f.city.errors.required || f.city.errors.customRequired
+                        "
+                      >
+                        City is required
+                      </div>
+                      <div *ngIf="f.city.errors.maxlength">
+                        City cannot exceed 40 characters
+                      </div>
+                      <div *ngIf="!f.city.errors.maxlength && f.city.errors.pattern">
+                        City cannot accept numbers and special characters
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>State*</label>
+                <div class="row">
+                  <div class="col-md-6">
+                    <select
+                      class="form-control"
+                      formControlName="state"
+                      [ngClass]="{
+                        'is-invalid': form_submitted && f.state.errors
+                      }"
+                    >
+                      <option class="select-option" value="" disabled selected>
+                        State
+                      </option>
+                      <option
+                        class="select-option"
+                        *ngFor="let state of states"
+                        [value]="state.code"
+                      >
+                        {{ state.name }}
+                      </option>
+                    </select>
+                    <div
+                      *ngIf="form_submitted && f.state.errors"
+                      class="invalid-feedback"
+                    >
+                      <div *ngIf="f.state.errors.required">State is required</div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <input
+                      type="text"
+                      placeholder="Zip Code*"
+                      class="form-control"
+                      formControlName="zipCode"
+                      [ngClass]="{
+                        'is-invalid': form_submitted && f.zipCode.errors
+                      }"
+                    />
+                    <div
+                      *ngIf="form_submitted && f.zipCode.errors"
+                      class="invalid-feedback"
+                    >
+                      <div
+                        *ngIf="
+                          f.zipCode.errors.required ||
+                          f.zipCode.errors.customRequired
+                        "
+                      >
+                        Zip is required
+                      </div>
+                      <div *ngIf="f.zipCode.errors.pattern">Zip is invalid</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address*</label>
+                <input
+                  type="email"
+                  placeholder="Email Address*"
+                  class="form-control"
+                  formControlName="email"
+                  [ngClass]="{ 'is-invalid': form_submitted && f.email.errors }"
+                />
+                <div
+                  *ngIf="form_submitted && f.email.errors"
+                  class="invalid-feedback"
+                >
+                  <div *ngIf="f.email.errors.required">Email is required</div>
+                  <div *ngIf="f.email.errors.pattern && !f.email.errors.required">
+                    Email id is invalid
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="row">
+                  <div class="col-md-6">
+                    <label>Name on Credit Card*</label>
+                    <input
+                      type="text"
+                      placeholder="Name on Credit Card*"
+                      class="form-control"
+                      formControlName="cc_name"
+                      [ngClass]="{
+                        'is-invalid': form_submitted && f.cc_name.errors
+                      }"
+                    />
+                    <div
+                      *ngIf="form_submitted && f.cc_name.errors"
+                      class="invalid-feedback"
+                    >
+                      <div
+                        *ngIf="
+                          f.cc_name.errors.required ||
+                          f.cc_name.errors.customRequired
+                        "
+                      >
+                        Name on Credit Card is required
+                      </div>
+                      <div *ngIf="f.cc_name.errors.maxlength">
+                        Name on Credit Card cannot exceed 60 characters
+                      </div>
+                      <div *ngIf="f.cc_name.errors.pattern">
+                        Name on Credit Card cannot accept numbers and special characters
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <label>Credit Card Type*</label>
+                    <select
+                      class="form-control"
+                      [ngClass]="{
+                        'is-invalid': form_submitted && f.typeOfCard.errors
+                      }"
+                      formControlName="typeOfCard"
+                    >
+                      <option value="" selected disabled>Card Type</option>
+                      <option [value]="type.key" *ngFor="let type of ccTypes">
+                        {{ type.label }}
+                      </option>
+                    </select>
+                    <div
+                      *ngIf="form_submitted && f.typeOfCard.errors"
+                      class="invalid-feedback"
+                    >
+                      <div *ngIf="f.typeOfCard.errors.required">
+                        Type of Card is required
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <div class="row">
+                  <div class="col-md-6">
+                    <label>Credit Card Number*</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      [ngClass]="{
+                        'is-invalid': form_submitted && (f.cardNumber.errors || f.typeOfCard.value && f.cardNumber.value !== '' &&
+                        f.typeOfCard.value.toLowerCase() !=
+                          credit_card
+                            ?.cardFromNumber(f.cardNumber.value)
+                            ?.type.toLowerCase())
+                      }"
+                      formControlName="cardNumber"
+                      placeholder="Credit Card Number*"
+                      ccNumber
+                    />
+                    <div
+                      *ngIf="form_submitted && 
+                        f.typeOfCard.value && f.cardNumber.value !== '' &&
+                        f.typeOfCard.value.toLowerCase() !=
+                          credit_card
+                            ?.cardFromNumber(f.cardNumber.value)
+                            ?.type.toLowerCase()
+                      "
+                      class="error-message"
+                    >
+                      Card Type and Card Number do not match
+                    </div>
+                    <div
+                      *ngIf="form_submitted && f.cardNumber.errors"
+                      class="invalid-feedback"
+                    >
+                      <div *ngIf="f.cardNumber.errors.required">
+                        Credit Card Number is required
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <label>Credit Card Expiration*</label>
+                    <div class="row">
+                      <div class="col-md-6">
+                        <select
+                          class="form-control"
+                          [ngClass]="{
+                            'is-invalid': form_submitted && f.month.errors
+                          }"
+                          formControlName="month"
+                        >
+                          <option
+                            class="select-option"
+                            value=""
+                            disabled
+                            selected
+                          >
+                            Month
+                          </option>
+                          <option
+                            class="select-option"
+                            *ngFor="let month of months"
+                          >
+                            {{ month }}
+                          </option>
+                        </select>
+                        <div
+                          *ngIf="form_submitted && f.month.errors"
+                          class="invalid-feedback"
+                        >
+                          <div *ngIf="f.month.errors.required">
+                            Month is required
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-6">
+                        <select
+                          class="form-control"
+                          [ngClass]="{
+                            'is-invalid': form_submitted && f.year.errors
+                          }"
+                          formControlName="year"
+                        >
+                          <option value="" disabled selected>Year</option>
+                          <option *ngFor="let year of years">{{ year }}</option>
+                        </select>
+                        <div
+                          *ngIf="form_submitted && f.year.errors"
+                          class="invalid-feedback"
+                        >
+                          <div *ngIf="f.year.errors.required">
+                            Year is required
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="agree-checkbox">
+                <input
+                  type="checkbox"
+                  class="inputCheckbox"
+                  [class.is-invalid]="!isValidForm"
+                  (change)="viewBenefitsDetails = !viewBenefitsDetails"
+                  [checked]="viewBenefitsDetails"
+                  name="checkbox"
+                  value="check"
+                  id="agree"
+                />
+                <span class="agreement-font">
+                  I certify that I have read and agree to the
+                  <a target="_blank" routerLink="/terms" class="terms"
+                    >Terms of Use</a
+                  >
+                  and
+                  <a target="_blank" routerLink="/privacy" class="terms"
+                    >Privacy Policy</a
+                  >
+                  for this offer, including the
+                  <a class="terms" (click)="offerBillingDetailsModal.show()">Offer and Billing Details</a>. 
+                  By entering my information and clicking "SUBMIT" button, I
+                  agree to enroll in {{ agreeData?.product_name }} and authorize
+                  {{ agreeData?.product_name }} and its affiliate companies to
+                  bill my account the ${{agreeData?.trial_fee}} Trial Fee then the {{ agreeData?.billing }} ${{
+                    agreeData?.monthly_fee
+                  }}
+                  Membership Fee until I cancel.<br />
+                  <a class="terms" (click)="viewBenefitsModal.show()"
+                    >View All Benefit Details</a
+                  >
+                </span>
+                <div *ngIf="form_submitted">
+                  <small
+                    class="form-text text-danger"
+                    *ngIf="!viewBenefitsDetails"
+                    >This field is required!</small
+                  >
+                </div>
+              </div>
+              <div class="agree-checkbox">
+                <input
+                  type="checkbox"
+                  class="inputCheckbox"
+                  [class.is-invalid]="!isValidForm"
+                  (change)="agreeTermsFlag = !agreeTermsFlag"
+                  [checked]="agreeTermsFlag"
+                  name="checkbox"
+                  value="check"
+                  id="agree"
+                />
+                <span class="agreement-font">
+                  I agree to the
+                  <a class="terms" (click)="offerBillingDetailsModal.show()"
+                    >Offer and Billing Details</a
+                  >, the
+                  <a target="_blank" routerLink="/terms" class="terms"
+                    >Terms of Use</a
+                  >
+                  and
+                  <a target="_blank" routerLink="/privacy" class="terms"
+                    >Privacy Policy</a
+                  >.
+                </span>
+                <div *ngIf="form_submitted">
+                  <small class="form-text text-danger" *ngIf="!agreeTermsFlag"
+                    >This field is required!</small
+                  >
+                </div>
+              </div>
+              <div class="user-btn-wrap center-align">
+                <button
+                  class="btn btn-primary user-btn enroll-submit-btn fill button_color"
+                  (click)="enroll(enrollForm)"
+                  [disabled]="isDisable"
+                >
+                  Submit
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+      </div>
+    </div>
+  </div>
+  <app-popup-modal class="terms-modal-wrap" #offerBillingDetailsModal>
+    <div class="modal-body terms-modal">
+      <h5>
+        <span>Offer and Billing Details</span>
+      </h5>
+      <div class="view-terms-container">
+        <app-offer-billing
+          [showTitle]="isShow"
+          [agreeData]="agreeData"
+        ></app-offer-billing>
+      </div>
+      <div class="btn-wrap">
+        <button class="btn color_primary border-color-button" (click)="offerBillingDetailsModal.hide()">
+          Close
+        </button>
+      </div>
+    </div>
+  </app-popup-modal>
+  
+  <app-popup-modal class="terms-modal-wrap" #spaDetailsModal>
+    <div class="modal-body terms-modal">
+      <h5>
+        <span>$25 Spa & Wellness Gift Card by Spa Week terms</span>
+      </h5>
+      <div class="view-terms-container">
+        <app-spa-details
+          [showTitle]="isShow"
+        ></app-spa-details>
+      </div>
+      <div class="btn-wrap">
+        <button class="btn color_primary border-color-button" (click)="spaDetailsModal.hide()">
+          Close
+        </button>
+      </div>
+    </div>
+  </app-popup-modal>
+  
+  <app-popup-modal class="terms-modal-wrap" #viewBenefitsModal>
+    <div class="modal-body terms-modal">
+      <h5>
+        <span>View All Benefit Details</span>
+      </h5>
+      <div class="view-terms-container">
+        <app-all-benefits [showTitle]="isShowPrivacy"></app-all-benefits>
+      </div>
+      <div class="btn-wrap">
+        <button class="btn color_primary border-color-button" (click)="viewBenefitsModal.hide()">Close</button>
+      </div>
+    </div>
+  </app-popup-modal>
+  
+  <app-popup-modal class="terms-modal-wrap" #thanksModal>
+    <div class="modal-body terms-modal">
+      <h5>
+        <span>Thank You</span>
+      </h5>
+      <div class="thanks-container">
+        Thank you for your enrollment. Please check your email for your
+        Membership ID and access to your $25 Spa Gift Card.
+      </div>
+      <div class="btn-wrap">
+        <button class="btn color_primary border-color-button" (click)="thanksModal.hide();navigate()">Close</button>
+      </div>
+    </div>
+  </app-popup-modal>
+  

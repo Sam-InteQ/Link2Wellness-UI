@@ -1,0 +1,21 @@
+h3 {
+    font-family: "GothamMedium";
+    margin-bottom: 22px;
+    font-size: 30px;
+    color: #0069aa;
+  }
+  .cancel-success-container {
+    min-height: calc(100vh - 286px);
+  }
+  
+  @media only screen and (min-width: 375px) and (max-width: 767px) {
+    .cancel-success-container {
+      min-height: calc(100vh - 175px);
+    }
+  }
+  
+  @media only screen and (device-width: 768px) {
+    .cancel-success-container {
+      min-height: calc(100vh - 170px);
+    }
+  }

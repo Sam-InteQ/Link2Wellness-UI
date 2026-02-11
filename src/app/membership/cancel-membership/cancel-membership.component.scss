@@ -1,0 +1,14 @@
+$cvv_link_color: #b20000;
+
+.innerpage-wrap ul.cancel_membership_li {
+    li {
+        font-family: 'GothamMedium';
+        font-size: 15px;
+        color: #3b3b3b;
+    }
+}
+
+.is-invalid {
+    color: $cvv_link_color;
+}
+  

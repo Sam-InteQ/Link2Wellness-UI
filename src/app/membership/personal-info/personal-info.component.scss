@@ -1,0 +1,19 @@
+form {
+    input {
+        display: none;
+    }
+    &.edit {
+        input {
+            display: block;
+        }
+        .saved-data {
+            display: none;
+        }
+    }
+}
+@media only screen and (max-width: 991px) {
+  .btn.btn-primary {
+    display: inline;
+    margin-right: 1rem;
+  }
+}

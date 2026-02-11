@@ -1,0 +1,275 @@
+@use '../../../../../../assets/default/css/default';
+
+$theme_color: #82c341;
+$color_white: #ffffff;
+$color_black: #333;
+$color_light_black: #0a0a0a;
+$color_grey: #cccccc;
+$cvv_link_color: #b20000;
+
+.start-here-container {
+  background: url('../../../../../../assets/enroll/two-step/two-step.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.gift-card-wrapper {
+  position: relative;
+}
+
+.gift-card-container {
+  position: absolute;
+  top: 30%;
+  width: 90%;
+}
+
+.p-top-10{
+  padding-top:10px;
+}
+
+.user-right-bg {
+  h2 {
+    font-weight: 700;
+  }
+}
+
+.user-form {
+    padding: 2rem;
+    
+    form {
+        background: white;
+        padding: 2rem;
+        border-radius: 5px;
+    }
+
+    label {
+      color: $color_light_black;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      font-family: default.$enroll-medium-font;
+    }
+
+    .form-control {
+      border-radius: 5px !important;
+      border-color: $color_grey;
+      height: 56px;
+      color: $color_light_black;
+      font-size: 0.8rem;
+      line-height: 2;
+    }
+    button  {
+      color: $color_white;
+      text-transform: none;
+      width: 100%;
+      font-size: 1rem;
+    }
+  
+    .form-control {
+      &.is-invalid {
+          border-color: $cvv_link_color;
+          height: 36px;
+      }
+    }
+  
+    .invalid-feedback {
+        margin-top: 1px;
+      div {
+          color: $cvv_link_color;
+          font-size: 100%;
+          font-family: default.$enroll_font_family;
+      }
+    }
+  
+    .error-message {
+      color: $cvv_link_color;
+      font-size: 80%;
+      margin-top: 4px;
+    }
+  
+    .text-danger {
+      color: $cvv_link_color !important;
+    }
+  
+    .was-validated .form-control:invalid, .form-control.is-invalid {
+      background-image: none;
+    }
+  }
+
+.agree-checkbox {
+  margin-top: 20px;
+}
+
+.agreement-font {
+  font-size: 0.9rem;
+  color: #000000;
+  padding-left: 8px;
+}
+
+.enroll-submit-btn, .enroll-submit-btn:not(:disabled):active:focus {
+  font-weight: 600;
+  font-size: 1rem;
+  width: 100%;
+  text-transform: none;
+}
+
+.user-left-bg {
+  padding: 40px 40px;
+  label {
+    span {
+      top: 42%;
+      position: absolute;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: $color_white;
+      font-weight: 600;
+    }
+  }
+  h3 {
+    color: $theme_color;
+    font-weight: 600;
+  }
+  img {
+    width: 98%;
+    padding: 1rem;
+  }
+  .col-lg-6 {
+    max-width: 48%;
+  }
+  /* HIDE RADIO */
+  [type=radio] {
+    position: absolute;
+    // opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  /* IMAGE STYLES */
+  [type=radio] + img {
+    cursor: pointer;
+  }
+
+  /* CHECKED STYLES */
+  [type=radio]:checked + img {
+    border: 2px solid $theme_color;
+    border-radius: 5px;
+  }
+
+  [type=radio]:checked ~ span.hideText {
+    display: none;
+  }
+
+  [type=radio]:not(:checked) + img {
+    opacity: 0.6;
+  }
+}
+
+.terms-modal-wrap {
+  ::ng-deep .modal-body {
+     padding: 0 !important;
+ }
+ .terms-modal {
+     h5 {
+         margin: 0;
+         color: $theme_color;
+         padding: 30px 20px 0;
+         text-align: center;
+         span {
+             font-size: 22px;
+             color: #000000;
+             font-weight: 500;
+         }
+     }
+     .modal_close_icon {
+         color: $theme_color;
+         font-family: "Muli", sans-serif;
+         font-size: 26px;
+         position: absolute;
+         top: 10px;
+         right: 35px;
+         cursor: pointer;
+         font-weight: bold;
+
+     }
+     a:hover {
+         text-decoration: none;
+     }
+     .btn-wrap {
+         padding: 10px 0 20px;
+     }
+     .btn {
+        margin: auto;
+        display: block;
+        padding: 8px 35px !important;
+        font-size: 20px;
+        background: none;
+        text-transform: none;
+     }
+     
+ }
+}
+
+.view-terms-container {
+  padding: 0px 30px 0px 30px;
+  overflow-y: auto;
+}
+
+.terms {
+  cursor: pointer;
+}
+
+input#agree {
+  width: 16px;
+  height: 16px;
+  position: relative;
+  top: 2px;
+}
+
+.thanks-container {
+  padding: 30px 30px 0px 30px;
+  height: 12vh;
+  overflow-y: auto;
+  min-height: 130px;
+}
+
+.error-msg-wrap {
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 1.3rem;
+}
+
+@media (min-width:320px) and (max-width:767px) {
+  .col-md-5, .col-md-6, .col-md-7 {
+    margin-top: 1rem;
+  }
+  .user-left-bg {
+    label {
+      span {
+        font-size: 10px;
+      }
+    }
+  }
+  .view-terms-container {
+    padding: 0px;
+  }
+  .modal_close_icon {
+    right: 20px !important;
+  }
+}
+
+h2.start-here-heading {
+    text-align: center;
+    color: black;
+    margin-bottom: 1rem;
+    font-size: 1.7rem;
+    font-weight: 100;
+    font-family: default.$enroll-medium-font;
+}
+
+@media only screen and (max-width: 768px), (max-width: 992px) {
+  .gift-card-container {
+    position: static;
+    top: 0px;
+    width: 100%;
+  }
+}

@@ -1,0 +1,50 @@
+<app-breadcrumb [links]="links"></app-breadcrumb>
+<div *ngIf="tokenAvailable || isLoggedIn">
+    <div class="loading-icon" *ngIf="show_loading"></div>
+    <div class="error-msg text-danger text-align-center" *ngIf="error">{{error}}</div>   
+    
+    <div class="common-agree-content" [innerHTML]="agreementHTML">
+    </div> 
+
+    <div class="innerpage-wrap container benefits-section">
+        <div class="benefit-terms page-text">
+        <!-- <h3 class="page-subhead color_primary">{{ 'membership_agreemrnt.benefitTerms' | translate }}</h3> -->
+        <!-- <p class="spacing">{{ 'membership_agreemrnt.termsDesc' | translate }}</p> -->
+
+        <!-- <p [innerHTML]="'membership_agreemrnt.rebate' | translate" class="sub-head"></p> -->
+
+        <p class="specific-benefit"><b>{{ 'membership_agreemrnt.termsTitle' | translate }}</b></p>
+
+        <!-- || environmentVars.benefits.telemedicine -->
+        <p [innerHTML]="'membership_agreemrnt.telemedicine' | translate" class="sub-head" *ngIf="showBenefit(environmentVars.benefits.telelmedicine_new)">
+        </p>
+
+        <p [innerHTML]="'membership_agreemrnt.new_telemedicine' | translate" class="sub-head" *ngIf="showBenefit(environmentVars.benefits.telemdicine_sesame)">
+        </p>
+
+        <p [innerHTML]="'membership_agreemrnt.new_telemedicine' | translate" class="sub-head" *ngIf="showBenefit(environmentVars.benefits.telemedicine_value_ad)">
+        </p>
+
+        <p [innerHTML]="'membership_agreemrnt.prescDiscounts' | translate" class="sub-head" *ngIf="showBenefit(environmentVars.benefits.prescription_discounts)">
+        </p>
+
+        <p [innerHTML]="'membership_agreemrnt.gym_health' | translate" class="sub-head" *ngIf="showBenefit(environmentVars.benefits.gym_healthclub_initiation_fee)">
+        </p>
+
+        <p [innerHTML]="'membership_agreemrnt.medicines' | translate" class="sub-head" *ngIf="showBenefit(environmentVars.benefits.otc_medicines)">
+        </p>
+
+        <p [innerHTML]="'membership_agreemrnt.vitamins' | translate" class="sub-head" *ngIf="showBenefit(environmentVars.benefits.vitamins_rebates)">
+        </p>
+
+        <p [innerHTML]="'membership_agreemrnt.gym_monthly' | translate" class="sub-head" *ngIf="showBenefit(environmentVars.benefits.gym_healthclub_monthly_fees)">
+        </p>
+
+    </div>
+  </div>
+
+  <div class="common-disclosure-content" [innerHTML]="disclosureHTML"></div> 
+
+</div>
+
+<div class="token-response" *ngIf="!tokenAvailable && !isLoggedIn">Token Not Found</div>

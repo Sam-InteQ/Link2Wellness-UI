@@ -1,0 +1,51 @@
+.terms-main-container {
+    min-height: 250px;
+}
+.terms-container {
+  padding: 35px 0 50px;
+  min-height: 250px;
+  h5 {
+      margin-bottom: 2rem;
+  }
+  .para-space {
+    margin-bottom: 1rem;
+  }
+  p, li, u {
+      font-size: 15px;
+      color: #383838;
+      font-family: "GothamBook";
+      b {
+          font-size: 15px;
+      }
+      a {
+          color: #2a2929;
+          font-size: 15px;
+          font-family: "GothamBook";
+          text-decoration: underline;
+      }
+  }
+  p:first-of-type:not(.margin_top_0) {
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+  }
+  ul {
+      list-style: decimal !important;
+      padding-left: 30px;
+      li {
+          margin-bottom: 20px;
+          ul {
+              list-style: disc !important;
+          }
+      }
+  }
+}
+a:hover{
+    text-decoration: underline !important;
+}
+
+@media only screen and (max-width: 575px) {
+  .terms-container {
+      padding-left: 15px;
+      padding-right: 15px;
+  }
+}

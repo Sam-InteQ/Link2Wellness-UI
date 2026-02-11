@@ -1,0 +1,137 @@
+<div>
+  <div style="overflow: hidden;">
+    <img *ngIf="!isSpanish" class="image-bg full-width" src="../../assets/common/images/Benefits_BannerTelemedicine.png" />
+    <img *ngIf="isSpanish" class="image-bg full-width" src="../../assets/common/images/spanish_Benefits_BannerTelemedicine.png" />
+  </div>
+  <div class="loading-icon" *ngIf="show_loading"></div>
+  <div class="innerpage-wrap container benefit-page" style="padding-top: 30px;">
+    <!-- <app-breadcrumb [links]="links"></app-breadcrumb> -->
+    
+    <div *ngIf="showLegacyAlert && isLegacyMember" class="alert alert-info" role="alert">
+      <strong>{{ 'new_telemedicine.important' | translate }}</strong>{{ 'new_telemedicine.legacyAlert' | translate }}
+    </div>
+
+    <h3 class="page-head color_primary">{{ 'new_telemedicine.title' | translate }}</h3>
+    <div class="page-text">
+      <p class="error-msg-wrap text-danger" *ngIf="show_error_msg">{{error_msg}}</p>
+      <p class="content">
+        {{ 'new_telemedicine.desc' | translate }}        
+      </p>
+      <ul class="telemedicine-list">
+          <li>{{ 'new_telemedicine.telemedicine_list1' | translate }}</li>
+          <li>{{ 'new_telemedicine.telemedicine_list2' | translate }}</li>
+          <li>{{ 'new_telemedicine.telemedicine_list3' | translate }}</li>
+          <li>{{ 'new_telemedicine.telemedicine_list4' | translate }}</li>
+      </ul>
+    </div>
+    <div class="page-text">
+      <p class="color-red content mt-20 text-align-center mb-10">
+          <strong>{{ 'new_telemedicine.red_content1' | translate }}</strong>
+      </p>
+    </div>
+    <div class="page-text">
+      <p class="content mb-10">
+          <b><u>{{ 'new_telemedicine.imp_heading' | translate }}</u></b>{{ 'new_telemedicine.imp_desc' | translate }}
+      </p>
+    </div>
+
+  <div class="page-text pt-3 pb-3">
+    <p class="title color_primary">{{ 'new_telemedicine.book_title' | translate }}</p>
+    <p class="content">{{ 'new_telemedicine.book_content' | translate }}</p>
+    <button (click)="open_sesame()" class="btn btn-blue">{{ 'new_telemedicine.book_btn' | translate }}</button>
+  </div>
+
+  <div *ngIf="isSpanish" class="page-text pt-3 pb-3">
+    <p class="content"><b>{{ 'new_telemedicine.advice' | translate }}</b> {{ 'new_telemedicine.advice_content' | translate }}</p>
+  </div>
+
+
+
+
+    <!-- <div class="row">
+      <div class="col-lg-6">
+        <div class="page-text">
+          <p [innerHTML]="'new_telemedicine.step1' | translate" class="title color_primary">
+          </p>
+        </div>
+        <div class="page-text">
+          <p class="content mt-10">
+            {{ 'new_telemedicine.step1_desc' | translate }}
+          </p>
+        </div>
+        <div class="page-text">
+          <div>
+              <a href="https://portal.getlyric.com/lyric/register" target="_blank" class="btn btn-dark save-btn button_color pdf-link">{{ 'new_telemedicine.activate_btn' | translate }}</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="page-text">
+          <p [innerHTML]="'new_telemedicine.step2' | translate" class="title color_primary">
+          </p>
+        </div>
+        <div class="page-text">
+          <p class="content mt-10">
+            {{ 'new_telemedicine.step2_desc' | translate }}
+          </p>
+        </div>
+        <div class="page-text">
+          <div>
+            <a href="https://portal.getlyric.com/lyric/login" target="_blank" class="btn btn-dark save-btn button_color pdf-link">{{ 'new_telemedicine.access_btn' | translate }}</a>
+          </div>
+        </div>
+      </div>
+    </div> -->
+    <div class="row">
+      <div class="col-lg-6">
+          <div class="page-text">
+              <p class="title color_primary">
+                {{ 'new_telemedicine.why_tele' | translate }}
+              </p>
+              <p class="content">
+                {{ 'new_telemedicine.why_tele_desc1' | translate }}                
+              </p>
+              <p class="content">
+                {{ 'new_telemedicine.why_tele_desc2' | translate }}                
+              </p>
+          </div>
+      </div>
+      <div class="col-lg-6">
+          <div class="page-text">
+              <p class="title color_primary">
+                {{ 'new_telemedicine.types' | translate }}                
+              </p>
+              <p class="content">
+                {{ 'new_telemedicine.types_desc' | translate }}                
+              </p>
+              <div class="row">
+                  <div class="col-lg-4 disease-list">
+                      <p [innerHTML]="'new_telemedicine.types_list1' | translate" class="content">
+                      </p>
+                  </div>
+                  <div class="col-lg-4 pl-0 disease-list">
+                      <p [innerHTML]="'new_telemedicine.types_list2' | translate" class="content">
+                      </p>
+                  </div>
+                  <div class="col-lg-4 px-0 disease-list">
+                      <p [innerHTML]="'new_telemedicine.types_list3' | translate" class="content">
+                      </p>
+                  </div>
+              </div>
+            </div>
+      </div>
+    </div>
+    
+    <div class="page-text note-div">
+      <p class="terms-offer-title">{{ 'new_telemedicine.benefit_title' | translate }}</p>
+      <p [innerHTML]="'new_telemedicine.terms1' | translate" class="note"></p>
+      <p [innerHTML]="'new_telemedicine.terms2' | translate" class="note"></p>
+      <p [innerHTML]="'new_telemedicine.terms3' | translate" class="note"></p>
+      <p [innerHTML]="'new_telemedicine.terms4' | translate" class="note"></p>
+      <p [innerHTML]="'new_telemedicine.terms5' | translate" class="note"></p>
+      <p [innerHTML]="'new_telemedicine.terms6' | translate" class="note"></p>
+      <p [innerHTML]="'new_telemedicine.disclaimer' | translate" class="note"></p>
+      <p [innerHTML]="'new_telemedicine.insurance' | translate" class="note text-align-center"></p>
+    </div>
+  </div>
+</div>

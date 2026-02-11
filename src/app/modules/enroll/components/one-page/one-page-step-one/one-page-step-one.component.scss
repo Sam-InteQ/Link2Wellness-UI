@@ -1,0 +1,81 @@
+@use '../../../../../../assets/default/css/default';
+
+$theme_color: #82c341;
+$color_white: #ffffff;
+$color_black: #333;
+$color_light_black: #0a0a0a;
+$color_grey: #cccccc;
+$cvv_link_color: #b20000;
+
+.gift-card-container {
+    padding: 2rem;
+    background: url('../../../../../../assets/enroll/one-step/one-step.png');
+    background-size: cover;
+    margin-bottom: 1.5rem;
+}
+
+.gift-card-container-overlay {
+    padding: 2rem;
+    background: url('../../../../../../assets/enroll/one-step/one-step.png');
+    background-size: cover;
+    margin-bottom: 1.5rem;
+    height: 53vh;
+}
+
+.terms-modal-wrap {
+    ::ng-deep .modal-body {
+       padding: 0 !important;
+   }
+   .terms-modal {
+       h5 {
+           margin: 0;
+           color: $theme_color;
+           padding: 30px 20px 0;
+           text-align: center;
+           span {
+               font-size: 22px;
+               color: #000000;
+               font-weight: 500;
+           }
+       }
+       .modal_close_icon {
+           color: $theme_color;
+           font-family: "Muli", sans-serif;
+           font-size: 26px;
+           position: absolute;
+           top: 10px;
+           right: 35px;
+           cursor: pointer;
+           font-weight: bold;
+  
+       }
+       a:hover {
+           text-decoration: none;
+       }
+       .btn-wrap {
+           padding: 10px 0 20px;
+       }
+       .btn {
+          margin: auto;
+          display: block;
+          padding: 8px 35px !important;
+          font-size: 20px;
+          background: none;
+          text-transform: none;
+       }
+       
+   }
+}
+
+.view-terms-container {
+    padding: 0px 30px 0px 30px;
+    overflow-y: auto;
+}
+
+.terms {
+    cursor: pointer;
+}  
+
+.one-step-container {
+    margin-bottom: 1.4rem;
+}

@@ -1,0 +1,315 @@
+<div>
+  <app-breadcrumb [links]="links"></app-breadcrumb>
+  <div class="loading-icon" *ngIf="show_loading"></div>
+  <div class="innerpage-wrap">
+    <div class="container login-wrap">
+      <div class="row container">
+        <p class="page-head color_primary" i18n="@@registernow">{{ 'register.title' | translate }}</p>
+      </div>
+      <div class="row mb-100">
+        <div class="col-lg-6 left-img-wrap">
+          <img
+            src="assets/common/images/work1.jpg"
+            i18n-alt="@@register_title"
+            i18n-title="@@register_title"
+            alt="Register"
+            title="Register Now"
+          />
+        </div>
+        <div class="col-lg-6">
+          <div>
+            <form
+              [formGroup]="joinForm"
+              (ngSubmit)="joinFormSubmit()"
+              novalidate
+            >
+              <p class="success-msg-wrap center-align" *ngIf="success_msg">
+                {{ success_msg }}
+              </p>
+              <p class="error-msg-wrap text-danger" *ngIf="show_error_msg">
+                {{ error_msg }}
+              </p>
+              <div class="form-group">
+                <input
+                  type="agentCode"
+                  class="form-control"
+                  placeholder="{{ 'register.memberId' | translate }}"
+                  formControlName="agentCode"
+                />
+
+                <div
+                  *ngIf="joinSubmitted && j.agentCode.errors"
+                  class="invalid-feedback"
+                >
+                  <div
+                    *ngIf="
+                      j.agentCode.errors.required ||
+                      j.agentCode.errors?.customRequired
+                    "
+                  >
+                    <small>{{ 'register.memberIdreq' | translate }}</small>
+                  </div>
+                  <div
+                    *ngIf="j.agentCode.errors?.pattern"
+                    i18n="@@field_agentCode_pattern"
+                  >
+                    <small
+                      >{{ 'register.memberIdValid' | translate }}</small
+                    >
+                  </div>
+                </div>
+
+                <input
+                type="agentCode"
+                class="form-control"
+                placeholder="{{ 'register.memberIdconfirm' | translate }}"
+                formControlName="confirmagentCode"
+              />
+
+              <div
+                *ngIf="joinSubmitted && j.confirmagentCode.errors"
+                class="invalid-feedback"
+              >
+                <div
+                  *ngIf="
+                    j.confirmagentCode.errors.required ||
+                    j.confirmagentCode.errors?.customRequired
+                  "
+                >
+                  <small>{{ 'register.memberIdconfirmreq' | translate }}</small>
+                </div>
+                <div
+                  *ngIf="j.confirmagentCode.errors?.pattern"
+                  i18n="@@field_agentCode_pattern"
+                >
+                  <small
+                    >{{ 'register.memberIdValid' | translate }}</small
+                  >
+                </div>
+              </div>
+              <div
+              *ngIf="joinSubmitted && !j.confirmagentCode.errors"
+              class="invalid-feedback"
+            >
+              <div
+                *ngIf="
+                  joinSubmitted &&
+                  j.agentCode.value !== j.confirmagentCode.value
+                "
+              >
+                <small>{{ 'register.memberIdMatch' | translate }}</small>
+              </div>
+            </div>
+
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="{{ 'register.firstName' | translate }}"
+                  formControlName="firstName"
+                />
+                <div
+                  *ngIf="joinSubmitted && j.firstName.errors"
+                  class="invalid-feedback"
+                >
+                  <div
+                    *ngIf="
+                      j.firstName.errors.required ||
+                      j.firstName.errors?.customRequired
+                    "
+                    i18n="@@field_firstName_req"
+                  >
+                    <small>{{ 'register.firstNamereq' | translate }}</small>
+                  </div>
+                  <div
+                    *ngIf="j.firstName.errors.maxlength"
+                    i18n="@@field_firstName_req_max-length"
+                  >
+                    <small>{{ 'register.firstNameValid1' | translate }}</small>
+                  </div>
+                  <div
+                    *ngIf="j.firstName.errors.pattern"
+                    i18n="@@field_firstName_req_pattern"
+                  >
+                    <small
+                      >{{ 'register.firstNameValid2' | translate }}</small
+                    >
+                  </div>
+                </div>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="{{ 'register.lastName' | translate }}"
+                  formControlName="lastName"
+                />
+                <div
+                  *ngIf="joinSubmitted && j.lastName.errors"
+                  class="invalid-feedback"
+                >
+                  <div
+                    *ngIf="
+                      j.lastName.errors.required ||
+                      j.lastName.errors?.customRequired
+                    "
+                    i18n="@@field_lastName_req"
+                  >
+                    <small>{{ 'register.lastNamereq' | translate }}</small>
+                  </div>
+                  <div
+                    *ngIf="j.lastName.errors.maxlength"
+                    i18n="@@field_lastName_req_max-length"
+                  >
+                    <small>{{ 'register.lastNameValid1' | translate }}</small>
+                  </div>
+                  <div
+                    *ngIf="j.lastName.errors.pattern"
+                    i18n="@@field_lastName_req_pattern"
+                  >
+                    <small
+                      >{{ 'register.lastNameValid2' | translate }}</small
+                    >
+                  </div>
+                </div>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="{{ 'register.email' | translate }}"
+                  formControlName="email"
+                />
+                <div
+                  *ngIf="joinSubmitted && j.email.errors"
+                  class="invalid-feedback"
+                >
+                  <div *ngIf="j.email.errors.required" i18n="@@field_email_req">
+                    <small>{{ 'register.emailreq' | translate }}</small>
+                  </div>
+                  <div
+                  *ngIf="j.email.errors.pattern && !j.email.errors.required"
+                  i18n="@@field_email_invalid"
+                  >
+                    <small>{{ 'register.emailInvalid' | translate }}</small>
+                  </div>
+                  <div
+                  *ngIf="j.email.errors.maxlength"
+                  i18n="@@field_email_req_max-length"
+                >
+                  <small>{{ 'register.emailValid' | translate }}</small>
+                </div>
+                </div>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="{{ 'register.confirmemail' | translate }}"
+                  formControlName="confirmEmail"
+                />
+                <div
+                  *ngIf="joinSubmitted && j.confirmEmail.errors"
+                  class="invalid-feedback"
+                >
+                  <div
+                    *ngIf="j.confirmEmail.errors.required"
+                    i18n="@@field_email_req"
+                  >
+                    <small>{{ 'register.confirmemailreq' | translate }}</small>
+                  </div>
+                  <div
+                    *ngIf="
+                    j.confirmEmail.errors.pattern &&
+                    !j.confirmEmail.errors.required
+                    "
+                    i18n="@@field_email_invalid"
+                  >
+                    <small>{{ 'register.confirmemailInvalid' | translate }}</small>
+                  </div>
+                  <div
+                  *ngIf="j.confirmEmail.errors.maxlength"
+                  i18n="@@field_email_req_max-length"
+                >
+                  <small>{{ 'register.emailValid' | translate }}</small>
+                </div>
+                  <div
+                    *ngIf="j.confirmEmail.errors.notEquivalent"
+                    i18n="@@field_email_mismatch"
+                  >
+                    <small>{{ 'register.emailMatch' | translate }}</small>
+                  </div>
+                </div>
+                <input
+                  type="password"
+                  class="form-control"
+                  placeholder="{{ 'register.pswd' | translate }}"
+                  formControlName="password"
+                />
+                <div
+                  *ngIf="joinSubmitted && j.password.errors"
+                  class="invalid-feedback"
+                >
+                  <div
+                    *ngIf="j.password.errors.required"
+                    i18n="@@field_password_req"
+                  >
+                    <small>{{ 'register.pswdreq' | translate }}</small>
+                  </div>
+                  <div
+                    *ngIf="
+                      !j.password.errors.required &&
+                      j.password.errors.customRequired
+                    "
+                    i18n="@@field_password_req"
+                  >
+                    <small>{{ 'register.pswdValid' | translate }}</small>
+                  </div>
+                </div>
+                <input
+                  type="password"
+                  class="form-control"
+                  placeholder="{{ 'register.confirmPswd' | translate }}"
+                  formControlName="confirmPassword"
+                />
+                <div
+                  *ngIf="joinSubmitted && j.confirmPassword.errors"
+                  class="invalid-feedback"
+                >
+                  <div *ngIf="j.confirmPassword.errors.required">
+                    <small>{{ 'register.confirmPswdreq' | translate }}</small>
+                  </div>
+                  <div
+                    *ngIf="
+                      !j.confirmPassword.errors.required &&
+                      j.confirmPassword.errors.customRequired
+                    "
+                  >
+                    <small
+                      >{{ 'register.confirmPswdValid' | translate }}</small
+                    >
+                  </div>
+                </div>
+                <div
+                  *ngIf="joinSubmitted && !j.confirmPassword.errors"
+                  class="invalid-feedback"
+                >
+                  <div
+                    *ngIf="
+                      joinSubmitted &&
+                      j.password.value !== j.confirmPassword.value
+                    "
+                  >
+                    <small>{{ 'register.pswdMatch' | translate }}</small>
+                  </div>
+                </div>
+              </div>
+              <div class="user-btn-wrap">
+                <button
+                  class="btn btn-primary user-btn sign-in-btn fill button_color"
+                  type="submit"
+                  i18n="@@register"
+                >
+                {{ 'register.regBtn' | translate }}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

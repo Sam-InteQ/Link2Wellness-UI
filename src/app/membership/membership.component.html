@@ -1,0 +1,129 @@
+<div>
+    <app-breadcrumb [links]="links"></app-breadcrumb>
+    <div class="innerpage-wrap">
+      <div class="container">
+        <p class="page-head color_primary" i18n="@@membership_head">
+            {{ 'membership.title' | translate }}
+        </p>
+        <p class="success-msg-wrap center-align" *ngIf="success_msg">{{success_msg}}</p>
+        <p class="error-msg-wrap text-danger" *ngIf="show_error_msg">{{error_msg}}</p>
+        <div class="loading-icon" *ngIf="show_loading"></div>
+        <div class="row">
+          <div class="col-lg-6 left-img-wrap">
+              <img src="assets/common/images/work1.jpg" i18n-alt="@@membership_title" i18n-title="@@membership_title" alt="MEMBERSHIP" title="MEMBERSHIP" />
+              <div class="member-info">
+                  <div class="row form-group">
+                      <label class="col-5 col-md-5" i18n="@@memId">{{ 'membership.memID' | translate }}</label>
+                      <div class="col-7 col-md-7 saved-data wrap">{{(member_data.alt_member_club_id)? member_data.alt_member_club_id : '--'}}</div>
+                  </div>
+                  <div class="row form-group"  >
+                      <label i18n="@@membership_info_since_label" *ngIf=" (telemed_val_ad == 'true' || club_code == 'COMDR') " class="col-5 col-md-5">{{ 'membership.memStart' | translate }}</label>
+                      <label i18n="@@membership_info_since_label" *ngIf=" !(telemed_val_ad == 'true' || club_code == 'COMDR') " class="col-5 col-md-5">{{ 'membership.memSince' | translate }}</label>
+                      <div class="col-7 col-md-7 saved-data">{{(member_data.enrollment_dt)? (member_data.enrollment_dt | date: 'MM-dd-yyyy') : '--'}}</div>
+                  </div>
+                  <div *ngIf="member_data.cancel_dt && (telemed_val_ad == 'true' || club_code === 'COMDR') " class="row form-group">
+                    <label i18n="@@membership_info_since_label" class="col-5 col-md-5">{{ 'membership.memEnd' | translate }}</label>
+                    <div class="col-7 col-md-7 saved-data">{{(member_data.cancel_dt)? (member_data.cancel_dt | date: 'MM-dd-yyyy') : '--'}}</div>
+                </div>
+                  <div class="row form-group" *ngIf="!(telemed_val_ad == 'true' || club_code === 'COMDR')">
+                      <label i18n="@@membership_info_bill_label" class="col-5 col-md-5">{{ 'membership.billAmt' | translate }}</label>
+                      <div class="col-7 col-md-7 saved-data wrap">{{(member_data.next_bill_amt)? '$'+member_data.next_bill_amt : '--'}}</div>
+                  </div>
+                  <div class="row form-group" *ngIf="!(telemed_val_ad == 'true' || club_code === 'COMDR')">
+                      <label i18n="@@membership_info_bill_freq_label"  class="col-5 col-md-5">{{ 'membership.billFreq' | translate }}</label>
+                      <div class="col-7 col-md-7 saved-data wrap">{{(member_data.promo_type)? member_data.promo_type : '--'}}</div>
+                  </div>
+                  <div class="row form-group" *ngIf="!(telemed_val_ad == 'true' || club_code === 'COMDR')">
+                      <label i18n="@@membership_info_payment_type_label" class="col-5 col-md-5">{{ 'membership.payType' | translate }}</label>
+                      <div class="col-7 col-md-7 saved-data">{{(member_data.credit_grantor)? member_data.credit_grantor : '--'}}</div>
+                  </div>
+                  <div class="row form-group" *ngIf="!(telemed_val_ad == 'true' || club_code === 'COMDR')">
+                      <label i18n="@@membership_info_last4digits_label" class="col-5 col-md-5">{{ 'membership.accNum' | translate }}</label>
+                      <div class="col-7 col-md-7 saved-data">{{(member_data.last_4)? member_data.last_4 : '--'}}</div>
+                  </div>
+              </div>
+          </div>
+          <div class="col-lg-6">
+              <div class="personal-info">
+                  <h5 class="sub-title color_primary"  i18n="@@membership_info_head">
+                    {{ 'membership.profInfo' | translate }}
+                  </h5>
+                  <div class="row form-group">
+                      <label i18n="@@membership_info_firstname" class="col-5 col-md-5">{{ 'membership.firstName' | translate }}</label>
+                      <div class="col-7 col-md-7 saved-data wrap">{{(member_data.fname)? member_data.fname : '--'}}</div>
+                  </div>
+                  <div class="row form-group">
+                      <label i18n="@@membership_info_lastname" class="col-5 col-md-5">{{ 'membership.lastName' | translate }}</label>
+                      <div class="col-7 col-md-7 saved-data wrap">{{(member_data.lname)? member_data.lname : '--'}}</div>
+                  </div>
+                  <div class="row form-group">
+                      <label i18n="@@membership_info_addr1" class="col-5 col-md-5">{{ 'membership.add1' | translate }}</label>
+                      <div class="col-7 col-md-7 saved-data wrap">{{(member_data.addr1)? member_data.addr1 : '--'}}</div>
+                  </div>
+                  <div class="row form-group">
+                      <label i18n="@@membership_info_addr2" class="col-5 col-md-5">{{ 'membership.add2' | translate }}</label>
+                      <div class="col-7 col-md-7 saved-data wrap">{{(member_data.addr2)? member_data.addr2 : '--'}}</div>
+                  </div>
+                  <div class="row form-group">
+                      <label class="col-5 col-md-5" i18n="@@city">{{ 'membership.city' | translate }}</label>
+                      <div class="col-7 col-md-7 saved-data wrap">{{(member_data.city)? member_data.city : '--' }}</div>
+                  </div>
+                  <div class="row form-group">
+                      <label i18n="@@membership_info_city" class="col-5 col-md-5">{{ 'membership.state' | translate }}</label>
+                      <div class="col-7 col-md-7 saved-data">{{(member_data.state_province)? member_data.state_province : '--'}}</div>
+                  </div>
+                  <div class="row form-group">
+                      <label i18n="@@membership_info_zip" class="col-5 col-md-5">{{ 'membership.zip' | translate }}</label>
+                      <div class="col-7 col-md-7 saved-data">{{(member_data.zip1)? member_data.zip1 : '--'}}</div>
+                  </div>
+                  <div class="row form-group">
+                      <label i18n="@@membership_info_pri_phone" class="col-5 col-md-5">{{ 'membership.phone1' | translate }}</label>
+                      <div class="col-7 col-md-7 saved-data">{{(member_data.phone1)? member_data.phone1 : '--'}}</div>
+                  </div>
+                  <div class="row form-group">
+                      <label i18n="@@membership_info_alt_phone" class="col-5 col-md-5">{{ 'membership.phone2' | translate }}</label>
+                      <div class="col-7 col-md-7 saved-data">{{(member_data.phone2)? member_data.phone2 : '--'}}</div>
+                  </div>
+                  <div class="row form-group">
+                      <label i18n="@@membership_info_email" class="col-5 col-md-5">{{ 'membership.email' | translate }}</label>
+                      <div class="col-7 col-md-7 saved-data wrap">{{(member_data.email)? member_data.email : '--'}}</div>
+                  </div>
+              </div>
+              <div class="action-btns">
+                  <button i18n="@@membership_edit_prof_btn" (click)="openModal(editProfile, 'modal-lg')" class="btn btn-primary fill button_color">{{ 'membership.editBtn' | translate }}</button>
+                  <button i18n="@@membership_change_pw_btn" (click)="openModal(changePw)" class="btn btn-primary fill button_color">{{ 'membership.changepswdBtn' | translate }}</button>
+                  <button *ngIf="!(is_single_benefit && is_telemed_value_ad)" i18n="@@membership_agreement_btn" routerLink="/membership_card" class="btn btn-primary fill button_color">{{ 'printCard.title' | translate }}</button>
+                  <button i18n="@@membership_agreement_btn" routerLink="/membership_agreement" *ngIf="!(telemed_val_ad == 'true' || club_code === 'COMDR')" class="btn btn-primary fill button_color">{{ 'membership.agreementBtn' | translate }}</button>
+                  <!-- <button i18n="@@membership_agreement_btn" routerLink="/membership_agreement" *ngIf=" (telemed_val_ad == 'true' || club_code === 'COMDR') "  class="btn btn-primary fill button_color">{{ 'membership.agreementBtn' | translate }}</button> -->
+                  <a i18n="@@membership_cancel_btn" routerLink="/cancel_membership" class="btn btn-primary fill button_color">{{ 'membership.cancelBtn' | translate }}</a>
+              </div>
+          </div>
+        </div>
+        <!-- -----------------------Edit Profile------------------- -->
+        <ng-template #editProfile>
+              <div class="modal-header modal-header-std bg_color_primary">
+                  <h4 i18n="@@edit_profile_head" class="modal-title color_white">{{ 'membership.editProfile' | translate }}</h4>
+                  <button id="modal_btn" type="button" class="close color_white" aria-label="Close" (click)="modalRef.hide()">
+                      <span class="color_white" aria-hidden="true">&times;</span>
+                  </button>
+              </div>
+              <div class="modal-body modal-content-std">
+                  <app-personal-info [user_data]="member_data" (onCancel)="closeModal()" (onSuccess)="getUpdatedProfile()"></app-personal-info>
+              </div>
+        </ng-template>
+        <!-- -----------------------Change password ------------------- -->
+          <ng-template #changePw>
+              <div class="modal-header modal-header-std bg_color_primary">
+                  <h4 i18n="@@change_pw_head" class="modal-title color_white">{{ 'membership.changePswd' | translate }}</h4>
+                  <button id="modal_btn" type="button" class="close color_white" aria-label="Close" (click)="modalRef.hide()">
+                      <span  class="color_white" aria-hidden="true">&times;</span>
+                  </button>
+              </div>
+              <div class="modal-body modal-content-std">
+                  <app-update-pw (onSuccess)="showSuccessMessage($event)"></app-update-pw>
+              </div>
+          </ng-template>
+      </div>
+    </div>
+  </div>
+  

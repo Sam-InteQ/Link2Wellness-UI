@@ -1,0 +1,23 @@
+@use '../../../../../../assets/default/css/default.scss';
+
+:host .form-container {
+    background: url('../../../../../../assets/enroll/two-step/two-step.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+:host ::ng-deep .enroll-box {
+    width: 65%;
+    margin: auto auto;
+    padding: 2rem;
+}
+
+@media only screen and (max-width: 768px), (max-width: 576px), (max-width: 992px) {
+    :host ::ng-deep .enroll-box {
+        width: 100%;
+    }
+}
+
+:host ::ng-deep .enroll-box form .enroll-form {
+    border-top: 1.3rem solid default.$color_primary;
+}

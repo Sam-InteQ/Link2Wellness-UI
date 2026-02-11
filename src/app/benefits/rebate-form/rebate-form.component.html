@@ -1,0 +1,212 @@
+
+
+<div class="container mt-4">
+    
+  <p class="error-msg-wrap text-danger" *ngIf="show_error_msg">{{error_msg}}</p>
+  <div class="loading-icon" *ngIf="show_loading"></div>
+
+  <div class="head col-md-6 col-lg-12">
+    <p class="page-head">{{'rebate_form.title' | translate}}</p>
+    <p *ngIf="currentPath !== 'auto_deductible_reimbursement'" >{{'rebate_form.desc' | translate}}</p>
+    <!-- <p *ngIf="currentPath == 'auto_deductible_reimbursement'" >Follow these steps below to submit your auto deductible reimbursement online.</p> -->
+  </div>
+  <form *ngIf="!show_loading" [formGroup]="userForm" (ngSubmit)="onSubmit()">
+    <div class="row">
+      <div class="col-md-6 col-lg-12">
+        <div class="subhead">
+          <h4  class="page-sub-head">{{'rebate_form.memb_info_title' | translate}}</h4>
+          <p  class="desc">
+             {{'rebate_form.memb_info' | translate}} <a (click)="toProfile()">{{'rebate_form.click_here' | translate}}</a>
+             
+          </p>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-4">
+            <div class="form-group memeber">
+              <label for="memberId" class="label-text">{{'rebate_form.member_id' | translate}}</label>
+              <p class="data-text" id="memberId">
+                {{ user_data?.alt_member_club_id }}
+              </p>
+            </div>
+            <div class="form-group ">
+              <!-- <label for="lastname" class="label-text">Last Name</label> -->
+              <p class="data-text" id="name">{{ user_data?.fname  }} {{user_data?.lname}}</p>
+            </div>
+            <div class="form-group">
+              <!-- <label for="address2" class="label-text">Address 2</label> -->
+              <p class="data-text" id="address1">{{ user_data?.addr1 }}</p>
+            </div>
+            <!-- <div class="form-group">
+              <p class="data-text" id="address1">{{ user_data?.addr2 }}</p>
+            </div> -->
+            <div class="form-group">
+              <!-- <label for="state" class="label-text">State</label> -->
+              <p class="data-text" id="state">
+                {{user_data?.city  }}, {{user_data?.state_province}} {{user_data?.zip1 }}
+              </p>
+            </div>
+            <div class="form-group">
+              <!-- <label for="phone" class="label-text">Phone</label> -->
+              <p class="data-text" id="phone">{{ user_data?.phone1 }}</p>
+            </div>
+         
+            <div class="form-group">
+              <!-- <label for="email" class="label-text">Email</label> -->
+
+              <ng-container *ngIf="user_data?.email">
+                <p class="data-text" id="email">{{ user_data?.email }}</p>
+              </ng-container>
+              <ng-container *ngIf="!user_data?.email">
+                <input
+                  type="email"
+                  class="form-control"
+                  placeholder="Enter a registered email"
+                  id="email"
+                  formControlName="email"
+                />
+              </ng-container>
+              <div
+                *ngIf="
+                  (f.email.invalid && (f.email.dirty || f.email.touched)) ||
+                  (form_submitted && f.email.invalid)
+                "
+                class="required"
+              >
+                <small
+                  *ngIf="f.email.errors.required"
+                  class="form-text text-danger"
+                  >{{ 'rebate_form.err_required' | translate }}</small
+                >
+                <small
+                  *ngIf="f.email.errors.email"
+                  class="form-text text-danger"
+                  >Please enter a valid email</small
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+
+      <!-- <ng-container *ngIf="currentPath=='travel_rebates'">
+        <div class="col-md-6 col-lg-12">
+
+          <div class="subhead">
+            <h4 class="page-sub-head">
+              Within 60 days of completing your travel, attach copies of:
+            </h4>
+          </div>
+          <div class="attachment-list">
+            <ul>
+              <li>Your flight boarding pass or cruise ticket.</li>
+              <li>Your reservation confirmation showing date of purchase and travel dates.</li>
+              <li>Your dated receipt for payment of flight, cruise, or vacation package, the bill received at check-out for your hotel, or your car rental return receipt.</li>
+            </ul>
+          </div>
+        </div>
+      </ng-container> -->
+
+      <ng-container >
+        <div class="col-md-6 col-lg-12">
+
+          <div class="subhead">
+            <h4 *ngIf="currentPathl2w=='gym_healthclub_monthly_fees'" class="page-sub-head">
+              {{'monthly_gym.attach_proof' | translate}}
+            </h4>
+            <h4 *ngIf="currentPathl2w== 'gym_healthclub_initiation_fee'" class="page-sub-head">
+              {{'gym_health.attach_proof' | translate}}
+            </h4>
+            <h4 *ngIf="currentPathl2w=='otc_medicines'" class="page-sub-head">
+              {{'otc_medicines.attach_proof' | translate}}
+            </h4>
+            <h4 *ngIf="currentPathl2w=='vitamins_rebates'" class="page-sub-head">
+              {{'vitamins.attach_proof' | translate}}
+            </h4>
+          </div> 
+         
+        </div>
+      </ng-container>
+
+      <div class="col-md-6 col-lg-12">
+        <div class="subhead">
+          <h4 class="page-sub-head">{{'rebate_form.attach_doc' | translate}}</h4>
+          <small 
+          [class.text-danger]="unsupported"
+          
+          class="form-text mb-1"
+          >{{'rebate_form.formats' | translate}}</small>
+        </div>
+
+        <div class="row">
+          <div class="col-lg-4">
+            <div class="form-group file-input">
+             
+                <label for="inputField" class=" attach">{{'rebate_form.attach_btn' | translate}}</label>
+
+              <input
+                (change)="onImageChangeFromFile($event)"
+                type="file"
+                id="inputField"
+                style="display: none;"
+                formControlName="imageInput"
+                [ngClass]="{
+                  'is-invalid': f.imageInput.hasError('fileCountExceed')
+                }"
+                multiple
+              />
+             
+              
+              <div
+                *ngIf="(FileExceed ||  FileSizeExceed || unsupported || (required && images.length <= 0) ) || 
+                  (f.imageInput.errors && f.imageInput.dirty)  || (form_submitted && f.imageInput.errors)
+                "
+                class="required"
+              >
+               
+               
+                <small
+                  *ngIf="FileExceed"
+                  class="form-text text-danger"
+                  >{{'rebate_form.err_max_limit' | translate}}</small
+                >
+                
+                <small
+                  *ngIf="unsupported"
+                  class="form-text text-danger"
+                  >{{ 'rebate_form.err_format' | translate }}</small
+                >
+             
+                <small
+                  *ngIf="FileSizeExceed"
+                  class="form-text text-danger"
+                  >{{ 'rebate_form.err_max_limit' | translate }}</small>
+              
+
+                <small *ngIf="required" class="form-text text-danger">{{ 'rebate_form.err_required' | translate }}</small>
+              </div>
+              <div class="image-name">
+                <div class="p-container" *ngFor="let item of images let i = index">
+                  <p>{{item?.name}}  
+                    
+                  </p>
+                  <svg (click)="deleteImage(i)" xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="100" height="100" viewBox="0 0 30 30">
+                    <path d="M 7 4 C 6.744125 4 6.4879687 4.0974687 6.2929688 4.2929688 L 4.2929688 6.2929688 C 3.9019687 6.6839688 3.9019687 7.3170313 4.2929688 7.7070312 L 11.585938 15 L 4.2929688 22.292969 C 3.9019687 22.683969 3.9019687 23.317031 4.2929688 23.707031 L 6.2929688 25.707031 C 6.6839688 26.098031 7.3170313 26.098031 7.7070312 25.707031 L 15 18.414062 L 22.292969 25.707031 C 22.682969 26.098031 23.317031 26.098031 23.707031 25.707031 L 25.707031 23.707031 C 26.098031 23.316031 26.098031 22.682969 25.707031 22.292969 L 18.414062 15 L 25.707031 7.7070312 C 26.098031 7.3170312 26.098031 6.6829688 25.707031 6.2929688 L 23.707031 4.2929688 C 23.316031 3.9019687 22.682969 3.9019687 22.292969 4.2929688 L 15 11.585938 L 7.7070312 4.2929688 C 7.5115312 4.0974687 7.255875 4 7 4 z"></path>
+                </svg>
+
+                </div>
+                
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="submit">
+        <button type="submit" class="btn btn-blue">{{ 'rebate_form.submit_btn' | translate }}</button>
+      </div>
+    </div>
+  </form>
+</div>

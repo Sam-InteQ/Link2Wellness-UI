@@ -1,0 +1,121 @@
+<div class="home-container">
+    <div class="banner-desc-container">
+    <div class="banner-container container main-background-image">
+      <div class="content">
+        <div class="rounded-rect-content bannertxt_bg">
+          <p class="banner-text">Claim a <span class="banner-text-big">$25</span> Spa & Wellness<br />
+            Gift Card by Spa Week<br /> 
+            when you try out Simply Mine!</p>
+            <div class="banner-btn-wrap">
+              <a (click)="spaDetailsModal.show()"><button class="banner-button">
+                Click for details
+              </button></a>
+            </div>
+        </div>
+      </div>
+      <div class="enroll-start-form">
+        <app-start-here></app-start-here>
+      </div>
+    </div>
+    <div class="desc-container container">
+      <p class="desc-text">Simply Mine is your passport to a world of relaxation and savings! 
+        You can save on things you buy every day and special purchases. 
+        Save on fitness expenses, relax at the spa, and even save on travel! 
+        As a member, you'll also receive a one-year subscription to one of three nationally published magazines of your choice! 
+        Access all your Simply Mine benefits, right on the website, from wherever you are, whenever you want. 
+        Simply sign up now and start using your benefits today!</p>
+    </div>
+  </div>
+    <div class="benefit-container container">
+      <div class="benefit-heading row">
+          <div class="col-lg-4 col-md-4">
+            <hr class="border-color">
+          </div>
+          <div class="col-lg-4 col-md-4">
+            <h3>Benefits of using Simply Mine!</h3>
+          </div>
+          <div class="col-lg-4 col-md-4">
+            <hr class="border-color">
+          </div>
+      </div>
+      <div class=" text-align-center pt-20">
+        <div class="benefit" [ngClass]="{'width-50': getBenefitLength()}">
+         <span class="icon-Combined-Shape benefit_icon_color"></span> <br />
+          <p class="benefit-title benefit_icon_color">
+            <span class="benefit_icon_color">Cash Back Mall</span>
+          </p>
+          <p class="benefit-content">
+            Unlimited cash back savings at over 1,000 online retailers
+          </p>
+        </div>
+        <div class="benefit" [ngClass]="{'width-50': getBenefitLength()}" >
+            <span class="icon-Spa benefit_icon_color"></span> <br />
+          <p class="benefit-title benefit_icon_color">
+            <span class="benefit_icon_color">Spa & Wellness Gift Cards</span>
+          </p>
+          <p class="benefit-content">
+            $25 Spa Gift Card use at over 9,000 locations
+          </p>
+        </div>
+        <div class="benefit" [ngClass]="{'width-50': getBenefitLength()}">
+            <span class="icon-Gym-Membership benefit_icon_color"></span> <br />
+          <p class="benefit-title benefit_icon_color">
+            <span class="benefit_icon_color">Gym and Fitness Center Savings</span>
+          </p>
+          <p class="benefit-content">
+            Save on initiation fees with Global Fit
+          </p>
+        </div>
+        <div *ngIf="isValidBenefit('INETHOT')" class="benefit" [ngClass]="{'width-50': getBenefitLength()}">
+            <span class="icon-Hotel benefit_icon_color"></span> <br />
+          <p class="benefit-title benefit_icon_color" >
+            <span class="benefit_icon_color">Hotel Discounts</span>
+          </p>
+          <p class="benefit-content" >
+            Save up to 25% off Best Available Rates at participating hotels and resorts
+          </p>
+        </div>
+        <div *ngIf="isValidBenefit('MERSPA')" class="benefit" [ngClass]="{'width-50': getBenefitLength()}">
+            <span class="icon-Magazine benefit_icon_color"></span> <br />
+          <p class="benefit-title benefit_icon_color">
+            <span class="benefit_icon_color">Magazines</span>
+          </p>
+          <p class="benefit-content">
+            Receive the magazine of your choice from these <br> great titles!
+          </p>
+        </div>
+        <div *ngIf="isValidBenefit('INETCAR')" class="benefit" [ngClass]="{'width-50': getBenefitLength()}">
+            <span class="icon-Car-Rental benefit_icon_color"></span> <br />
+            <p class="benefit-title benefit_icon_color">
+              <span class="benefit_icon_color">Car Rental Discounts</span>
+            </p>
+            <p class="benefit-content">
+              Drive and save with discounted rental rates up to 25% off at participating leading car rental companies!  
+            </p>
+        </div>
+      </div>
+      <br>
+      <br>
+    </div>
+  </div>
+  <app-popup-modal class="terms-modal-wrap" #spaDetailsModal>
+    <div class="modal-body terms-modal">
+      <div class="modal-icon">
+        <span class="icon-Spa benefit_icon_color modal-spa-icon"></span> <br />
+      </div>
+      <h5>
+        <span>$25 Spa & Wellness Gift Card by Spa Week terms</span>
+      </h5>
+      <div class="view-terms-container">
+        <app-spa-details
+          [showTitle]="isShow"
+        ></app-spa-details>
+      </div>
+      <div class="btn-wrap">
+        <button class="btn color_primary border-color-button" (click)="spaDetailsModal.hide()">
+          Close
+        </button>
+      </div>
+    </div>
+  </app-popup-modal>
+  

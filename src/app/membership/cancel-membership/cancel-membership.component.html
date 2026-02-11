@@ -1,0 +1,28 @@
+<div>
+    <app-breadcrumb [links]="links"></app-breadcrumb>
+    <div class="loading-icon" *ngIf="show_loading"></div>
+    <div class="innerpage-wrap">
+        <div class="container">
+            <p i18n="@@cancel_mem_head" class="page-head color_primary">{{ 'cancelMembership.title' | translate }}</p>
+            <p class="error-msg-wrap text-danger" *ngIf="show_error_msg">{{error_msg}}</p>
+            <p i18n="@@cancel_mem_terms_head" class="page-sub-head color_primary">{{ 'cancelMembership.terms_title' | translate }}</p>
+            <ul class="cancel_membership_li">
+                <li i18n="@@cancel_mem_term_1">{{ 'cancelMembership.term1' | translate }}</li>
+                <li i18n="@@cancel_mem_term_2">{{ 'cancelMembership.term2' | translate }}</li>
+                <li i18n="@@cancel_mem_term_3">{{ 'cancelMembership.term3' | translate }}</li>
+            </ul>
+            <p i18n="@@cancel_mem_support_text" *ngIf="phoneNumber" class="dark-text"><b>{{ 'cancelMembership.ques' | translate:phonenum_param }}</b></p>
+            <br>
+            <p i18n="@@cancel_mem_confirm_prompt" class="page-sub-head color_primary">{{ 'cancelMembership.sure_check' | translate }}</p>
+            <div class="custom-control  custom-checkbox mb-3">
+               
+                <input type="checkbox" class="custom-control-input  mx-1" [class.is-invalid]="submitted && !agreeTermsFlag"  (change)="agreeTermsFlag = !agreeTermsFlag" [checked]="agreeTermsFlag" id="agreeTerms" name="agree_terms">
+                <label i18n="@@cancel_mem_agree" style="cursor: pointer;" [class.is-invalid]="submitted && !agreeTermsFlag" class="custom-control-label" for="agreeTerms">{{ 'cancelMembership.accept' | translate }}</label>
+                
+            </div>
+            <br>
+            <a i18n="@@cancel_mem_keep_btn"  routerLink="/home" class="btn btn-primary fill button_color" style="color: #ffffff">{{ 'cancelMembership.cancelBtn' | translate }}</a>
+            <button i18n="@@cancel_mem_complete_btn" class="btn btn-primary fill button_color" (click)="cancelMembership()">{{ 'cancelMembership.confirmBtn' | translate }}</button>
+        </div>
+    </div>
+</div>

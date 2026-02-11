@@ -1,0 +1,39 @@
+<div>
+    <app-breadcrumb [links]="links"></app-breadcrumb>
+    <div class="loading-icon fixed" *ngIf="showLoader"></div>
+    <div class="innerpage-wrap container" style="padding-top: 30px;padding-bottom: 30px;padding-left: 15px;padding-right: 15px;">
+            <p i18n="@@contact_us_head" class="page-head color_primary">{{ 'contactUs.title' | translate }}</p>
+            <div class="row contact-us-wrap">
+                <div class="col-lg-6 contact-us-content">
+                <p *ngIf="phonenumber" i18n="@@contact_us_info_1">
+                    {{ 'contactUs.info1' | translate:phonenum_param }}
+                </p>
+                <p i18n="@@contact_us_info_2">
+                    {{ 'contactUs.info2' | translate }}
+                </p>
+                <p i18n="@@contact_us_detail_head" class="page-sub-head color_primary">{{ 'contactUs.detail_head' | translate }}</p>
+                <p i18n="@@contact_us_mail_details">
+                    <b>{{ 'contactUs.mail' | translate }}</b><br>
+                    {{product}}<br>
+                   {{addr1}}<br />
+                  <span *ngIf="addr2"> {{addr2}}<br /></span>
+                    {{city}}, {{state}} {{zip}}
+                </p>
+                <p i18n="@@contact_us_phone_details">
+                    <b>{{ 'contactUs.phone' | translate }}</b><br>
+                    {{phonenumber}}
+                </p>
+                <p i18n="@@contact_us_email_details">
+                    <b>{{ 'contactUs.email' | translate }}</b><br>
+                    <a href="mailto:{{email}}" style="color: #3b3b3b;text-decoration: underline; font-family: 'GothamBook' !important;" target="_blank">{{email}}</a>
+                    <span *ngIf="!email">--</span>
+                </p>                
+                </div>
+                <div class="col-lg-6 left-img-wrap">
+                    <div>
+                        <img src="../../assets/common/images/work1.jpg"/>
+                    </div>
+                </div>
+            </div>
+    </div>
+</div>

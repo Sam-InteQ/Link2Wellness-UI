@@ -1,0 +1,115 @@
+.roadsideAssistance {
+    text-align: center;
+    margin: 0;
+    color: #3b3b3b;
+}
+.details {
+    font-family: "GothamBook" !important;
+    font-size: 15px !important;
+    color: #3b3b3b !important;
+}
+.program {
+    margin-bottom: 0px;
+}
+.page-subhead {
+    font-family: "GothamMedium";
+    margin-bottom: 22px;
+    font-size: 30px;
+    color: #0069aa;
+}
+.inner-page {
+    padding: 0px 70px 0px 70px;
+}
+.address {
+    text-align: center;
+    margin: 0;
+    color: #3b3b3b;
+}
+.important {
+    margin-top: 15px;
+}
+.sub-head b {
+    text-decoration: underline !important;
+}
+.sub-head span {
+    font-weight: bold;
+}
+.inner-content {
+    font-style: italic;
+    font-family: "GothamBook";
+    font-weight: bold;
+}
+.reimbursement {
+    text-decoration: underline;
+    font-family: "GothamBook";
+}
+.content-reimbursement {
+    font-family: "GothamBook";
+}
+.disclosure {
+    font-size: 17px;
+    text-decoration: underline;
+    margin-top: 25px;
+}
+.indiana-residents {
+    font-size: 15px;
+    text-decoration: underline;
+    font-family: "GothamBook";
+}
+.residents {
+    font-size: 17px;
+    text-decoration: underline;
+    margin-top: 25px;
+}
+.email-link {
+    color: #2a2929;
+    font-size: 15px;
+    font-family: "GothamBook";
+    text-decoration: underline !important;
+}
+.web-link {
+    text-decoration: none !important;
+    font-size: 15px;
+    font-family: "GothamBook";
+}
+.token-response {
+    font-size: 24px;
+    text-align: center;
+    margin-top: 120px;
+    margin-bottom: 270px;
+}
+.error-msg {
+    margin-top: 15px;
+}
+.state-disclosure-wrap {
+    * {
+        font-size: 14pt;
+        font-weight: bold;
+    }
+}
+.page-subhead {
+    font-size: 1.85em;
+}
+.benefit-terms .page-subhead {
+    font-family: GothamMedium;
+    font-size: 30px;
+}
+
+.benefits-section {
+    padding: 0;
+}
+
+@media only screen and (max-width: 600px) {
+    .inner-page {
+        padding: 0px 25px 0px 25px;
+    }
+  }
+
+@media only screen and (max-width: 767px) {
+    .innerpage-wrap .page-head, .innerpage-wrap .title {
+        font-size: 23px !important;
+    }
+    .page-subhead {
+        font-size: 23px !important;
+    }
+}

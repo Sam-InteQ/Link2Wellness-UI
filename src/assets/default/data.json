@@ -1,0 +1,19 @@
+[
+    {
+        "banner": [
+            {
+                "title": "Cash Back Mall",
+                "iconClass": "icon-Combined-Shape"
+            },
+            {
+                "title": "Spa & Wellness Gift Cards",
+                "iconClass": "icon-Spa"
+            },
+            {
+                "title": "Gym and Fitness Center Savings",
+                "iconClass": "icon-Gym-Membership"
+            }            
+        ],
+        "clientName": ""
+    }
+]

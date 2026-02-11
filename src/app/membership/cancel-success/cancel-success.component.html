@@ -1,0 +1,13 @@
+<div class="cancel-success-container">
+    <app-breadcrumb [links]="links"></app-breadcrumb>
+    <div class="innerpage-wrap">
+      <div class="container">
+        <h3 class="color_primary">
+          {{ 'cancelSuccess.title' | translate }}
+        </h3>
+        <p *ngIf="custNo">
+          {{ 'cancelSuccess.content' | translate:phonenum_param }}
+        </p>
+      </div>
+    </div>
+  </div>

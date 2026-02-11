@@ -1,0 +1,149 @@
+<div>
+    <div style="overflow: hidden;">
+      <img *ngIf="!isSpanish" class="image-bg full-width" src="../../assets/common/images/Benefits_BannerPrescriptionDiscounts.png" />
+      <img *ngIf="isSpanish" class="image-bg full-width" src="../../assets/common/images/spanish_Prescription_Discounts_banner.png" />
+    </div>
+    <div class="loading-icon" *ngIf="show_loading"></div>
+    <div class="innerpage-wrap container benefit-page" style="padding-top: 30px;">
+      <!-- <app-breadcrumb [links]="links"></app-breadcrumb> -->
+      <h3 class="page-head color_primary">{{ 'prescription_discounts.title' | translate }}</h3>
+      <div class="page-text">
+        <p class="error-msg-wrap text-danger" *ngIf="show_error_msg">{{error_msg}}</p>
+        <p class="content">
+            {{ 'prescription_discounts.presc_desc1' | translate }}        
+        </p>
+        <p class="content">
+            {{ 'prescription_discounts.presc_desc2' | translate }}        
+        </p>
+      </div>
+      <div class="page-text">
+        <p class="title color_primary">
+            {{ 'prescription_discounts.howtosave' | translate }} 
+        </p>
+        <p [innerHTML]="'prescription_discounts.save_content' | translate" class="content custom-line-height">
+        </p>
+      </div>
+      <div class="page-text">
+        <div>
+          <button (click)="save()" class="btn btn-dark save-btn button_color">{{ 'prescription_discounts.download_btn' | translate }}</button>
+        </div>
+      </div>
+      <div class="page-text">
+        <p class="title color_primary">
+            {{ 'prescription_discounts.phar_title' | translate }}
+        </p>
+        <div class="row">
+            <div class="col-lg-3 px-0">
+                <div class="page-text">
+                    <ul class="pharmacy-list">
+                        <li>{{ 'prescription_discounts.list1' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list2' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list3' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list4' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list5' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list6' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list7' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list8' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list9' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list10' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list11' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list12' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list13' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list14' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list15' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list16' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list17' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list18' | translate }}</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-3 px-0">
+                <div class="page-text">
+                    <ul class="pharmacy-list">
+                        <li>{{ 'prescription_discounts.list19' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list20' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list21' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list22' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list23' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list24' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list25' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list26' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list27' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list28' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list29' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list30' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list31' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list32' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list33' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list34' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list35' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list36' | translate }}</li>
+                    </ul>
+                </div> 
+            </div>
+            <div class="col-lg-3 px-0">
+                <div class="page-text">
+                    <ul class="pharmacy-list">
+                        <li>{{ 'prescription_discounts.list37' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list38' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list39' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list40' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list41' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list42' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list43' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list44' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list45' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list46' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list47' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list48' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list49' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list50' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list51' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list52' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list53' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list54' | translate }}</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-3 px-0">
+                <div class="page-text">
+                    <ul class="pharmacy-list">
+                        <li>{{ 'prescription_discounts.list55' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list56' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list57' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list58' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list59' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list60' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list61' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list62' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list63' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list64' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list65' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list66' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list67' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list68' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list69' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list70' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list71' | translate }}</li>
+                        <li>{{ 'prescription_discounts.list72' | translate }}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+      </div>
+      <div class="page-text">
+        <p class="content">
+            {{ 'prescription_discounts.part_phar' | translate }}        
+        </p>
+      </div>
+      <div class="page-text note-div">
+        <p class="note">
+            {{ 'prescription_discounts.note1' | translate }}        
+        </p>
+        <p class="note">
+            {{ 'prescription_discounts.note2' | translate }}        
+        </p>
+      </div>
+    </div>
+  </div>
+  
